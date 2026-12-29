@@ -723,7 +723,7 @@ def apply_style():
         }}
 
         /* Glass effect on main action buttons */
-        .stApp [data-testid="stMain"] button[data-testid="stBaseButton-primary"] {{
+        .stApp main button[data-testid="stBaseButton-primary"] {{
             border-radius: 999px !important;
             border: 1.5px solid {ACCENT} !important;
             background: linear-gradient(135deg, {ACCENT}59, {ACCENT}26) !important;
@@ -731,10 +731,10 @@ def apply_style():
             box-shadow: 0 4px 14px {ACCENT}40, inset 0 1px 0 rgba(255,255,255,0.55) !important;
             color: {TEXT_MAIN} !important;
         }}
-        .stApp [data-testid="stMain"] button[data-testid="stBaseButton-primary"]:hover {{
+        .stApp main button[data-testid="stBaseButton-primary"]:hover {{
             background: linear-gradient(135deg, {ACCENT}80, {ACCENT}40) !important;
         }}
-        .stApp [data-testid="stMain"] button[data-testid="stBaseButton-primary"] p {{
+        .stApp main button[data-testid="stBaseButton-primary"] p {{
             color: {TEXT_MAIN} !important;
         }}
 
@@ -753,5 +753,43 @@ def apply_style():
             animation: asklyShimmer 1.5s linear infinite;
             font-weight: 500;
         }}
+
+        /* Bot reply and error boxes only as wide as their text */
+        .stApp [class*="st-key-botmsg_"],
+        .stApp main [data-testid="stElementContainer"]:has([data-testid="stAlert"]) {{
+            width: fit-content !important; max-width: 100% !important;
+        }}
+        .stApp [class*="st-key-botmsg_"] {{
+            border-radius: 18px 18px 18px 4px !important;
+            border: 1px solid {ACCENT}40 !important;
+            background: linear-gradient(135deg, {BG_CARD}, {ACCENT}12) !important;
+        }}
+        /* Upload button: glass */
+        .stApp [data-testid="stFileUploaderDropzone"] button {{ border-radius: 999px !important; }}
+        .stApp main [data-testid="stFileUploaderDropzone"] button {{
+            border: 1.5px solid {ACCENT} !important;
+            background: linear-gradient(135deg, {ACCENT}59, {ACCENT}26) !important;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 14px {ACCENT}40, inset 0 1px 0 rgba(255,255,255,0.55) !important;
+            color: {TEXT_MAIN} !important;
+        }}
+        /* Chat bar: glass with a soft glow */
+        .stApp [data-testid="stChatInput"] > div {{
+            border: 1.5px solid {ACCENT}80 !important;
+            background: linear-gradient(135deg, {INPUT_BG}, {ACCENT}14) !important;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 6px 22px {ACCENT}2E, inset 0 1px 0 rgba(255,255,255,0.45) !important;
+            padding-top: 4px; padding-bottom: 4px;
+        }}
+        .stApp [data-testid="stChatInput"] > div:focus-within {{
+            border-color: {ACCENT} !important;
+            box-shadow: 0 0 0 3px {ACCENT}33, 0 8px 26px {ACCENT}40 !important;
+        }}
+        .stApp [data-testid="stChatInput"] > div div {{ background-color: transparent !important; }}
+        .stApp [data-testid="stChatInputSubmitButton"] {{
+            border-radius: 50% !important;
+            background: {ACCENT} !important; color: #FFFFFF !important;
+        }}
+        .stApp [data-testid="stChatInputSubmitButton"]:disabled {{ opacity: 0.45; }}
     </style>
     """, unsafe_allow_html=True)
