@@ -842,5 +842,16 @@ def apply_style():
             background: {ACCENT} !important; color: #FFFFFF !important;
         }}
         .stApp [data-testid="stChatInputSubmitButton"]:disabled {{ opacity: 0.45; }}
+
+        /* Settings: one glass card per section */
+        .stApp [class*="st-key-set_card_"] {{
+            border: 1px solid {ACCENT}40 !important; border-radius: 20px !important;
+            background: linear-gradient(135deg, {BG_CARD}, {ACCENT}12) !important;
+            box-shadow: 0 8px 24px {ACCENT}1F, inset 0 1px 0 rgba(255,255,255,0.35);
+            padding: 16px 18px !important; margin-bottom: 6px;
+        }}
+        .set-title {{ font-weight: 700; font-size: 1.05rem; color: {TEXT_MAIN}; }}
+        .stApp [class*="st-key-set_card_"] [data-baseweb="select"] > div,
+        .stApp [class*="st-key-set_card_"] input {{ border-radius: 12px !important; }}
     </style>
     """, unsafe_allow_html=True)

@@ -69,83 +69,88 @@ def show():
                 st.rerun()
     else:
         st.markdown(f'<div class="brand-title">⚙️ {tr("set_head")}</div>', unsafe_allow_html=True)
-        with st.container(border=True):
-            new_app_lang = st.selectbox(
-                tr("set_app_lang"),
-                LANGUAGES,
-                index=LANGUAGES.index(st.session_state["app_lang"]) if st.session_state["app_lang"] in LANGUAGES else 0,
-                key="set_app_lang_sel",
-            )
-            if new_app_lang != st.session_state["app_lang"]:
-                st.session_state["app_lang"] = new_app_lang
-                st.rerun()
-
+        with st.container(border=True, key="set_card_lang"):
+            st.markdown('<div class="set-title">🌐 Language &amp; Study</div>', unsafe_allow_html=True)
+            a1, a2 = st.columns(2)
+            with a1:
+                new_app_lang = st.selectbox(
+                    tr("set_app_lang"),
+                    LANGUAGES,
+                    index=LANGUAGES.index(st.session_state["app_lang"]) if st.session_state["app_lang"] in LANGUAGES else 0,
+                    key="set_app_lang_sel",
+                )
+                if new_app_lang != st.session_state["app_lang"]:
+                    st.session_state["app_lang"] = new_app_lang
+                    st.rerun()
+            with a2:
+                st.session_state["answer_lang"] = st.selectbox(
+                    tr("set_ans_lang"),
+                    ANSWER_LANGUAGES,
+                    index=ANSWER_LANGUAGES.index(st.session_state["answer_lang"]) if st.session_state["answer_lang"] in ANSWER_LANGUAGES else 0,
+                    key="set_ans_lang_sel",
+                )
             st.session_state["student_level"] = st.selectbox(
                 tr("set_level"),
                 LEVELS,
                 index=LEVELS.index(st.session_state["student_level"]) if st.session_state["student_level"] in LEVELS else 9,
                 key="set_lvl_sel",
             )
-
-            new_theme = st.selectbox(
-                tr("set_theme"),
-                ["Light", "Dark"],
-                index=0 if st.session_state["theme_mode"] == "Light" else 1,
-                format_func=lambda x: tr("theme_light") if x == "Light" else tr("theme_dark"),
-                key="set_theme_sel",
-            )
-            if new_theme != st.session_state["theme_mode"]:
-                st.session_state["theme_mode"] = new_theme
-                st.rerun()
-
-            new_size = st.selectbox(
-                tr("set_text_size"),
-                list(TEXT_SIZE_MAP.keys()),
-                index=list(TEXT_SIZE_MAP.keys()).index(st.session_state["text_size"]),
-                key="set_size_sel",
-            )
-            if new_size != st.session_state["text_size"]:
-                st.session_state["text_size"] = new_size
-                st.rerun()
-
-            st.session_state["answer_lang"] = st.selectbox(
-                tr("set_ans_lang"),
-                ANSWER_LANGUAGES,
-                index=ANSWER_LANGUAGES.index(st.session_state["answer_lang"]) if st.session_state["answer_lang"] in ANSWER_LANGUAGES else 0,
-                key="set_ans_lang_sel",
-            )
-
             st.session_state["general_q"] = st.toggle(
                 tr("set_gen"),
                 value=st.session_state["general_q"],
                 key="set_gen_tgl",
             )
-
-            st.session_state["reply_style"] = st.selectbox(
-                tr("set_style"),
-                ["Short", "Moderate", "Detailed"],
-                index=["Short", "Moderate", "Detailed"].index(st.session_state["reply_style"])
-                if st.session_state["reply_style"] in ["Short", "Moderate", "Detailed"] else 1,
-                key="set_style_sel",
-            )
-
-            st.session_state["ai_engine"] = st.selectbox(
-                tr("set_speed"),
-                ["Auto", "Fast Mode", "Standard Mode"],
-                index=["Auto", "Fast Mode", "Standard Mode"].index(st.session_state["ai_engine"])
-                if st.session_state["ai_engine"] in ["Auto", "Fast Mode", "Standard Mode"] else 0,
-                key="set_speed_sel",
-            )
-
-            if st.button(f"🤖  {tr('set_avatar')}  →  Custom", use_container_width=True, key="open_avatar_btn"):
-                st.session_state["editing_avatar"] = True
-                st.rerun()
-
+        with st.container(border=True, key="set_card_look"):
+            st.markdown('<div class="set-title">🎨 Appearance</div>', unsafe_allow_html=True)
+            b1, b2 = st.columns(2)
+            with b1:
+                new_theme = st.selectbox(
+                    tr("set_theme"),
+                    ["Light", "Dark"],
+                    index=0 if st.session_state["theme_mode"] == "Light" else 1,
+                    format_func=lambda x: tr("theme_light") if x == "Light" else tr("theme_dark"),
+                    key="set_theme_sel",
+                )
+                if new_theme != st.session_state["theme_mode"]:
+                    st.session_state["theme_mode"] = new_theme
+                    st.rerun()
+            with b2:
+                new_size = st.selectbox(
+                    tr("set_text_size"),
+                    list(TEXT_SIZE_MAP.keys()),
+                    index=list(TEXT_SIZE_MAP.keys()).index(st.session_state["text_size"]),
+                    key="set_size_sel",
+                )
+                if new_size != st.session_state["text_size"]:
+                    st.session_state["text_size"] = new_size
+                    st.rerun()
+        with st.container(border=True, key="set_card_ai"):
+            st.markdown('<div class="set-title">✨ AI Replies</div>', unsafe_allow_html=True)
+            c1, c2 = st.columns(2)
+            with c1:
+                st.session_state["reply_style"] = st.selectbox(
+                    tr("set_style"),
+                    ["Short", "Moderate", "Detailed"],
+                    index=["Short", "Moderate", "Detailed"].index(st.session_state["reply_style"])
+                    if st.session_state["reply_style"] in ["Short", "Moderate", "Detailed"] else 1,
+                    key="set_style_sel",
+                )
+            with c2:
+                st.session_state["ai_engine"] = st.selectbox(
+                    tr("set_speed"),
+                    ["Auto", "Fast Mode", "Standard Mode"],
+                    index=["Auto", "Fast Mode", "Standard Mode"].index(st.session_state["ai_engine"])
+                    if st.session_state["ai_engine"] in ["Auto", "Fast Mode", "Standard Mode"] else 0,
+                    key="set_speed_sel",
+                )
+        with st.container(border=True, key="set_card_bot"):
+            st.markdown('<div class="set-title">🤖 My Bot</div>', unsafe_allow_html=True)
             st.session_state["bot_name"] = st.text_input(
                 tr("set_bot"),
                 value=st.session_state["bot_name"],
                 key="set_bot_in",
             )
-
-            st.divider()
-            st.link_button(tr("set_fb"), FEEDBACK_URL, use_container_width=True)
+            if st.button(f"🤖  {tr('set_avatar')}  →  Custom", use_container_width=True, key="open_avatar_btn"):
+                st.session_state["editing_avatar"] = True
+                st.rerun()
+        st.link_button(tr("set_fb"), FEEDBACK_URL, use_container_width=True)
