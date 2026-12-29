@@ -1,5 +1,6 @@
 """Settings that stay the same: models, links, lists and API keys."""
 import os
+import re
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -11,26 +12,27 @@ GROQ_MODEL = "openai/gpt-oss-120b"
 
 FEEDBACK_URL = "https://forms.gle/q9c78azU7CrDiaW79"
 
-def get_logo_path() -> str:
-    """Checks common filenames so the logo loads automatically."""
-    candidates = [
-        "Wordmark Askly AI.png",
-        "logo.png",
-        "logo.webp",
-        "logo.jpg",
-        "e358536b-7eeb-472d-975a-e6f715f62b38_2.png",
-        "e358536b-7eeb-472d-975a-e6f715f62b38.png",
-    ]
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for name in candidates:
-        p1 = os.path.join(base_dir, name)
-        if os.path.exists(p1):
-            return p1
-        if os.path.exists(name):
-            return name
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def find_image(*names) -> str:
+    """Find an image in the project folder (or assets/images). Spaces and capitals do not matter."""
+    def plain(text):
+        return re.sub(r"[\s_\-]+", "", text.lower())
+
+    for name in names:
+        for folder in (BASE_DIR, os.path.join(BASE_DIR, "assets"), os.path.join(BASE_DIR, "images")):
+            if not os.path.isdir(folder):
+                continue
+            for file in sorted(os.listdir(folder)):
+                if plain(file).startswith(plain(name)) and file.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                    return os.path.join(folder, file)
     return ""
 
-LOGO_PATH = get_logo_path()
+
+LOGO_PATH = find_image("Wordmark Askly AI", "logo")
+
+ICON_PATH = find_image("Icon Askly AI")
 
 LEVELS = [f"Class {i}" for i in range(1, 13)] + [
     "B.Tech", "NEET", "JEE", "Job Preparation", "Degree", "Other"

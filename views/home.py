@@ -4,6 +4,7 @@ import streamlit as st
 from utils.ai import ask_ai, call_gemini
 from utils.files import extract_docx, extract_pdf
 from utils.mindmap import extract_svg, render_mindmap_svg
+from utils.safe import friendly
 from utils.state import effective_answer_lang, tr
 from utils.style import logo_path, theme_colors
 from utils.widgets import show_logo
@@ -42,24 +43,25 @@ def show():
         label_visibility="collapsed",
     )
 
-    if uploaded is not None:
-        st.session_state["chapter_name"] = uploaded.name
+    # Read a file only once; a new chapter clears the old notes and mind map.
+    if uploaded is not None and uploaded.file_id != st.session_state.get("chapter_id"):
         try:
+            text, data, mime = "", None, None
             if uploaded.name.lower().endswith(".pdf"):
-                st.session_state["chapter_text"] = extract_pdf(uploaded)
-                st.session_state["chapter_img"] = None
-                st.session_state["chapter_mime"] = None
+                text = extract_pdf(uploaded)
+                if len(text) < 200:  # scanned pages: let the AI read the PDF itself
+                    text, data, mime = "", uploaded.getvalue(), "application/pdf"
             elif uploaded.name.lower().endswith(".docx"):
-                st.session_state["chapter_text"] = extract_docx(uploaded)
-                st.session_state["chapter_img"] = None
-                st.session_state["chapter_mime"] = None
+                text = extract_docx(uploaded)
             else:
-                st.session_state["chapter_img"] = uploaded.getvalue()
-                st.session_state["chapter_mime"] = uploaded.type
-                st.session_state["chapter_text"] = ""
-            st.success(f"Loaded: **{uploaded.name}**")
+                data, mime = uploaded.getvalue(), uploaded.type
+            st.session_state.update(chapter_text=text, chapter_img=data, chapter_mime=mime,
+                                    chapter_name=uploaded.name, chapter_id=uploaded.file_id,
+                                    notes_out="", mindmap_out="")
         except Exception as e:
-            st.error(f"File error: {e}")
+            st.error(friendly(e))
+    if st.session_state.get("chapter_name"):
+        st.success(f"Loaded: **{st.session_state['chapter_name']}**")
 
     if st.session_state.get("chapter_name"):
         c1, c2, c3 = st.columns(3)
@@ -85,7 +87,7 @@ def show():
                         st.session_state.get("chapter_mime"),
                     )
                 except Exception as e:
-                    st.error(f"Error: {e}")
+                    st.error(friendly(e))
 
         if do_mm:
             with st.spinner(tr("thinking")):
@@ -120,7 +122,7 @@ Topic/File: {st.session_state.get("chapter_name", "Chapter")}
                     else:
                         st.error("Could not generate Mind Map. Please try again.")
                 except Exception as e:
-                    st.error(f"Error: {e}")
+                    st.error(friendly(e))
 
         if st.session_state.get("notes_out"):
             with st.container(border=True):

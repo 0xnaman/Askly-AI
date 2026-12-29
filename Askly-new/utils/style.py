@@ -1,0 +1,700 @@
+"""Colours and CSS."""
+
+import streamlit as st
+
+from utils.config import LOGO_PATH, TEXT_SIZE_MAP
+
+def theme_colors():
+    """Colours for the chosen theme."""
+    IS_DARK = st.session_state.get("theme_mode") == "Dark"
+    if IS_DARK:
+        BG_APP = "#12100E"
+        BG_SIDEBAR = "#1A1613"
+        BG_CARD = "#221D19"
+        BORDER = "#3A312A"
+        TEXT_MAIN = "#F9F5F0"
+        TEXT_MUTED = "#B8ABA0"
+        HOVER_BG = "#2D251F"
+        ACTIVE_BG = "#4A2910"
+        ACTIVE_FG = "#FDBA74"
+        USER_BUBBLE_BG = "#4A2910"
+        USER_BUBBLE_FG = "#FFEDD5"
+        USER_BUBBLE_BD = "#9A3412"
+        BOT_BUBBLE_BG = "#221D19"
+        BOT_BUBBLE_FG = "#F9F5F0"
+        CALLOUT_BG = "#2B2118"
+        CALLOUT_BD = "#4D3724"
+        UPLOAD_BG = "#221C16"
+        UPLOAD_BD = "#C2410C"
+        SEC_BTN_BG = "#221D19"
+        SEC_BTN_FG = "#F9F5F0"
+        INPUT_BG = "#221D19"
+        ACCENT = "#F97316"
+        ACCENT_HOVER = "#EA580C"
+    else:
+        BG_APP = "#FFFDF8"
+        BG_SIDEBAR = "#FFF9F0"
+        BG_CARD = "#FFFFFF"
+        BORDER = "#EFE4D5"
+        TEXT_MAIN = "#1F2937"
+        TEXT_MUTED = "#6B7280"
+        HOVER_BG = "#FFF1E0"
+        ACTIVE_BG = "#FFE3C4"
+        ACTIVE_FG = "#1F2937"
+        USER_BUBBLE_BG = "#FFEDD5"
+        USER_BUBBLE_FG = "#7C2D12"
+        USER_BUBBLE_BD = "#FDBA74"
+        BOT_BUBBLE_BG = "#FFFFFF"
+        BOT_BUBBLE_FG = "#1F2937"
+        CALLOUT_BG = "#FFF3DC"
+        CALLOUT_BD = "#FDE1B8"
+        UPLOAD_BG = "#FFF8EE"
+        UPLOAD_BD = "#FDBA74"
+        SEC_BTN_BG = "#FFFFFF"
+        SEC_BTN_FG = "#1F2937"
+        INPUT_BG = "#FFFFFF"
+        ACCENT = "#F97316"
+        ACCENT_HOVER = "#EA580C"
+    return {
+        "BG_APP": BG_APP,
+        "BG_SIDEBAR": BG_SIDEBAR,
+        "BG_CARD": BG_CARD,
+        "BORDER": BORDER,
+        "TEXT_MAIN": TEXT_MAIN,
+        "TEXT_MUTED": TEXT_MUTED,
+        "HOVER_BG": HOVER_BG,
+        "ACTIVE_BG": ACTIVE_BG,
+        "ACTIVE_FG": ACTIVE_FG,
+        "USER_BUBBLE_BG": USER_BUBBLE_BG,
+        "USER_BUBBLE_FG": USER_BUBBLE_FG,
+        "USER_BUBBLE_BD": USER_BUBBLE_BD,
+        "BOT_BUBBLE_BG": BOT_BUBBLE_BG,
+        "BOT_BUBBLE_FG": BOT_BUBBLE_FG,
+        "CALLOUT_BG": CALLOUT_BG,
+        "CALLOUT_BD": CALLOUT_BD,
+        "UPLOAD_BG": UPLOAD_BG,
+        "UPLOAD_BD": UPLOAD_BD,
+        "SEC_BTN_BG": SEC_BTN_BG,
+        "SEC_BTN_FG": SEC_BTN_FG,
+        "INPUT_BG": INPUT_BG,
+        "ACCENT": ACCENT,
+        "ACCENT_HOVER": ACCENT_HOVER,
+        "IS_DARK": IS_DARK,
+    }
+
+def logo_path():
+    return LOGO_PATH
+
+def apply_style():
+    """All the CSS of the website."""
+    BODY_SIZE, BUBBLE_SIZE = TEXT_SIZE_MAP.get(st.session_state.get("text_size", "Medium"), ("1rem", "1.05rem"))
+    colors = theme_colors()
+    BG_APP = colors["BG_APP"]
+    BG_SIDEBAR = colors["BG_SIDEBAR"]
+    BG_CARD = colors["BG_CARD"]
+    BORDER = colors["BORDER"]
+    TEXT_MAIN = colors["TEXT_MAIN"]
+    TEXT_MUTED = colors["TEXT_MUTED"]
+    HOVER_BG = colors["HOVER_BG"]
+    ACTIVE_BG = colors["ACTIVE_BG"]
+    ACTIVE_FG = colors["ACTIVE_FG"]
+    USER_BUBBLE_BG = colors["USER_BUBBLE_BG"]
+    USER_BUBBLE_FG = colors["USER_BUBBLE_FG"]
+    USER_BUBBLE_BD = colors["USER_BUBBLE_BD"]
+    BOT_BUBBLE_BG = colors["BOT_BUBBLE_BG"]
+    BOT_BUBBLE_FG = colors["BOT_BUBBLE_FG"]
+    CALLOUT_BG = colors["CALLOUT_BG"]
+    CALLOUT_BD = colors["CALLOUT_BD"]
+    UPLOAD_BG = colors["UPLOAD_BG"]
+    UPLOAD_BD = colors["UPLOAD_BD"]
+    SEC_BTN_BG = colors["SEC_BTN_BG"]
+    SEC_BTN_FG = colors["SEC_BTN_FG"]
+    INPUT_BG = colors["INPUT_BG"]
+    ACCENT = colors["ACCENT"]
+    ACCENT_HOVER = colors["ACCENT_HOVER"]
+    st.markdown(f"""
+    <style>
+        [data-testid="stToolbarActions"], [data-testid="stMainMenu"],
+        [data-testid="stAppDeployButton"], footer {{ display: none !important; }}
+
+        .stApp, [data-testid="stHeader"] {{
+            background-color: {BG_APP} !important;
+            color: {TEXT_MAIN} !important;
+            font-size: {BODY_SIZE} !important;
+        }}
+        .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+        [data-testid="stMarkdownContainer"] {{
+            color: {TEXT_MAIN};
+        }}
+        .stApp p, .stApp label {{
+            font-size: {BODY_SIZE};
+        }}
+        .block-container {{
+            max-width: 1080px !important;
+            padding-top: 1.5rem !important;
+        }}
+
+        [data-testid="stVerticalBlockBorderWrapper"] {{
+            background-color: {BG_CARD} !important;
+            border-color: {BORDER} !important;
+            border-radius: 16px !important;
+        }}
+
+        [data-baseweb="input"] input,
+        [data-baseweb="textarea"] textarea,
+        [data-baseweb="select"] > div {{
+            background-color: {INPUT_BG} !important;
+            color: {TEXT_MAIN} !important;
+            border-color: {BORDER} !important;
+        }}
+
+        section[data-testid="stSidebar"] {{
+            background-color: {BG_SIDEBAR} !important;
+            border-right: 1px solid {BORDER} !important;
+        }}
+        [data-testid="stSidebarHeader"] {{
+            height: 2.2rem !important;
+            min-height: 2.2rem !important;
+            padding: 0.2rem 0.5rem 0 0.5rem !important;
+            margin: 0 !important;
+        }}
+        [data-testid="stSidebarContent"] {{
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100vh !important;
+            padding-top: 0 !important;
+        }}
+        [data-testid="stSidebarUserContent"] {{
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 0.1rem 0.75rem 0.75rem 0.75rem !important;
+            height: 100% !important;
+        }}
+        [data-testid="stSidebarUserContent"] > div,
+        [data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {{
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 3px !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+        }}
+
+        /* Sidebar Logo Wordmark Container (Locked / Non-interactive) */
+        .st-key-sb_logo_box {{
+            background: transparent !important;
+            border-radius: 12px;
+            padding: 0 !important;
+            margin: -6px 0 10px 0;
+            width: 100%;
+            pointer-events: none !important;
+            user-select: none !important;
+        }}
+        .st-key-sb_logo_box img {{
+            border-radius: 6px;
+            pointer-events: none !important;
+            user-select: none !important;
+            -webkit-user-drag: none !important;
+        }}
+        .st-key-sb_logo_box button,
+        .st-key-sb_logo_box [data-testid="stImageToolbar"],
+        .st-key-sb_logo_box [data-testid="StyledFullScreenButton"] {{
+            display: none !important;
+        }}
+
+        /* Home Hero Logo Container (Locked / Non-interactive) */
+        .st-key-hero_logo_box {{
+            background: transparent !important;
+            border-radius: 16px;
+            padding: 0 !important;
+            margin: 0 0 12px 0;
+            display: inline-block;
+            max-width: 340px;
+            pointer-events: none !important;
+            user-select: none !important;
+        }}
+        .st-key-hero_logo_box img {{
+            border-radius: 8px;
+            pointer-events: none !important;
+            user-select: none !important;
+            -webkit-user-drag: none !important;
+        }}
+        .st-key-hero_logo_box button,
+        .st-key-hero_logo_box [data-testid="stImageToolbar"],
+        .st-key-hero_logo_box [data-testid="StyledFullScreenButton"] {{
+            display: none !important;
+        }}
+
+        .sb-brand {{
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: {TEXT_MAIN};
+            padding: 0 10px 10px 10px;
+            margin-top: -10px;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }}
+
+        section[data-testid="stSidebar"] .stButton,
+        section[data-testid="stSidebar"] .stButton > div,
+        section[data-testid="stSidebar"] .stLinkButton,
+        section[data-testid="stSidebar"] .stLinkButton > div,
+        .st-key-sidebar_bottom .stButton,
+        .st-key-sidebar_bottom .stLinkButton {{
+            width: 100% !important;
+            display: flex !important;
+            justify-content: flex-start !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }}
+        section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"],
+        .st-key-sidebar_bottom button[data-testid^="stBaseButton-"] {{
+            width: 100% !important;
+            border: none !important;
+            background: transparent !important;
+            color: {TEXT_MAIN} !important;
+            box-shadow: none !important;
+            border-radius: 12px !important;
+            padding: 8px 14px !important;
+            min-height: 40px !important;
+            height: auto !important;
+            font-weight: 500 !important;
+            font-size: 1rem !important;
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            text-align: left !important;
+        }}
+        section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] > div,
+        section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] p,
+        section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] span {{
+            justify-content: flex-start !important;
+            text-align: left !important;
+            font-size: 1rem !important;
+            margin: 0 !important;
+            width: auto !important;
+            color: inherit !important;
+        }}
+        section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"]:hover {{
+            background-color: {HOVER_BG} !important;
+            color: {TEXT_MAIN} !important;
+        }}
+        section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {{
+            background-color: {ACTIVE_BG} !important;
+            color: {ACTIVE_FG} !important;
+            font-weight: 700 !important;
+        }}
+        section[data-testid="stSidebar"] .stLinkButton > a,
+        .st-key-sidebar_bottom .stLinkButton > a {{
+            width: 100% !important;
+            border: none !important;
+            background: transparent !important;
+            color: {TEXT_MAIN} !important;
+            box-shadow: none !important;
+            border-radius: 12px !important;
+            padding: 8px 14px !important;
+            min-height: 40px !important;
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            text-align: left !important;
+            font-size: 1rem !important;
+            font-weight: 500 !important;
+            text-decoration: none !important;
+        }}
+        section[data-testid="stSidebar"] .stLinkButton > a > div,
+        section[data-testid="stSidebar"] .stLinkButton > a p,
+        section[data-testid="stSidebar"] .stLinkButton > a span {{
+            justify-content: flex-start !important;
+            text-align: left !important;
+            margin: 0 !important;
+            color: inherit !important;
+        }}
+        section[data-testid="stSidebar"] .stLinkButton > a:hover {{
+            background-color: {HOVER_BG} !important;
+            color: {TEXT_MAIN} !important;
+        }}
+
+        .sb-section-label {{
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: {TEXT_MAIN};
+            padding: 16px 14px 8px 14px;
+            margin: 4px 0 4px 0;
+            line-height: 1.4;
+            width: 100%;
+            text-align: left;
+        }}
+        .st-key-history_box {{
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+        }}
+        .st-key-history_box [data-testid="stVerticalBlock"] {{
+            gap: 4px !important;
+            align-items: flex-start !important;
+        }}
+        .st-key-history_box [data-testid="stHorizontalBlock"] {{
+            width: 100% !important;
+            align-items: center !important;
+            gap: 4px !important;
+        }}
+        .st-key-history_box button[data-testid^="stBaseButton-"] {{
+            font-size: 0.94rem !important;
+            color: {TEXT_MUTED} !important;
+            padding: 6px 12px !important;
+            min-height: 36px !important;
+            font-weight: 400 !important;
+        }}
+        .st-key-history_box [data-testid="stCaptionContainer"] {{
+            padding: 2px 14px !important;
+            font-size: 0.92rem !important;
+            color: {TEXT_MUTED} !important;
+        }}
+
+        [data-testid="stSidebarUserContent"] [data-testid="stLayoutWrapper"]:has(> .st-key-sidebar_bottom),
+        .st-key-sidebar_bottom {{
+            margin-top: auto !important;
+            width: 100% !important;
+            padding-top: 8px !important;
+            border-top: 1px solid {BORDER} !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 2px !important;
+        }}
+
+        .hero-brand {{
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            margin-bottom: 4px;
+        }}
+        .hero-brand .askly-orange {{ color: {ACCENT}; }}
+        .hero-brand .askly-dark {{ color: {TEXT_MAIN}; }}
+        .hero-sub {{
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: {TEXT_MAIN};
+            display: inline-block;
+            padding-bottom: 4px;
+            border-bottom: 3px solid {ACCENT};
+            margin-bottom: 18px;
+        }}
+        .brand-title {{
+            font-size: 2.15rem;
+            font-weight: 800;
+            color: {TEXT_MAIN};
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }}
+        .callout-card {{
+            background: {CALLOUT_BG};
+            border: 1px solid {CALLOUT_BD};
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin: 8px 0 18px 0;
+            color: {TEXT_MAIN};
+            font-size: {BODY_SIZE};
+        }}
+        .attention-box {{
+            background: #FFFBEB;
+            border: 1.5px solid #F59E0B;
+            border-left: 5px solid #D97706;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 8px 0 16px 0;
+            color: #78350F;
+            font-size: 0.96rem;
+            line-height: 1.55;
+        }}
+        .upload-banner {{
+            background: {UPLOAD_BG};
+            border: 2px dashed {UPLOAD_BD};
+            border-radius: 18px;
+            padding: 24px 24px 18px 24px;
+            margin: 6px 0 14px 0;
+            text-align: center;
+            font-size: {BODY_SIZE};
+            color: {TEXT_MAIN};
+        }}
+
+        [data-testid="stMain"] .stButton > button[kind="primary"],
+        [data-testid="stMain"] [data-testid="stDownloadButton"] > button {{
+            background-color: {ACCENT} !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 999px !important;
+            font-weight: 600 !important;
+            font-size: {BODY_SIZE} !important;
+            padding: 0.45rem 1.25rem !important;
+        }}
+        [data-testid="stMain"] .stButton > button[kind="primary"]:hover,
+        [data-testid="stMain"] [data-testid="stDownloadButton"] > button:hover {{
+            background-color: {ACCENT_HOVER} !important;
+        }}
+        [data-testid="stMain"] .stButton > button[kind="secondary"] {{
+            background-color: {SEC_BTN_BG} !important;
+            color: {SEC_BTN_FG} !important;
+            border: 1px solid {BORDER} !important;
+            border-radius: 999px !important;
+            font-weight: 500 !important;
+            font-size: {BODY_SIZE} !important;
+        }}
+        [data-testid="stMain"] .stButton > button[kind="secondary"]:hover {{
+            border-color: {ACCENT} !important;
+            color: {ACCENT} !important;
+        }}
+
+        [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] {{
+            background-color: transparent !important;
+            border: 1.5px dashed {UPLOAD_BD} !important;
+            border-radius: 14px !important;
+        }}
+        [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] button {{
+            background-color: {ACCENT} !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 999px !important;
+            font-weight: 600 !important;
+        }}
+        [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] button:hover {{
+            background-color: {ACCENT_HOVER} !important;
+        }}
+
+        .askly-foot {{
+            text-align: center;
+            font-size: 12.5px;
+            color: {TEXT_MUTED};
+            padding: 20px 0 10px 0;
+        }}
+
+        .st-key-unified_topic_box {{
+            background: {INPUT_BG} !important;
+            border: 1px solid {BORDER} !important;
+            border-radius: 12px !important;
+            padding: 2px 6px 2px 4px !important;
+            margin-bottom: 10px !important;
+        }}
+        .st-key-unified_topic_box:focus-within {{
+            border-color: {ACCENT} !important;
+            box-shadow: 0 0 0 1px {ACCENT} !important;
+        }}
+        .st-key-unified_topic_box [data-testid="stHorizontalBlock"] {{
+            gap: 0 !important;
+            align-items: center !important;
+        }}
+        .st-key-unified_topic_box [data-baseweb="input"],
+        .st-key-unified_topic_box input {{
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }}
+        .st-key-unified_topic_box [data-testid="stPopover"] > button {{
+            border: none !important;
+            background: transparent !important;
+            border-radius: 8px !important;
+            min-height: 36px !important;
+            padding: 0 10px !important;
+            font-size: 1.25rem !important;
+            font-weight: 700 !important;
+            color: {ACCENT} !important;
+            box-shadow: none !important;
+        }}
+        .st-key-unified_topic_box [data-testid="stPopover"] > button:hover {{
+            background: {HOVER_BG} !important;
+        }}
+
+        .chat-row {{
+            display: flex;
+            width: 100%;
+            margin: 8px 0 2px 0;
+        }}
+        .chat-row.user {{ justify-content: flex-end; }}
+        .chat-row.assistant {{ justify-content: flex-start; }}
+        .chat-bubble {{
+            max-width: 78%;
+            padding: 13px 18px;
+            border-radius: 16px;
+            font-size: {BUBBLE_SIZE};
+            line-height: 1.6;
+            word-wrap: break-word;
+        }}
+        .chat-bubble.user {{
+            background-color: {USER_BUBBLE_BG};
+            color: {USER_BUBBLE_FG};
+            border: 1px solid {USER_BUBBLE_BD};
+            border-bottom-right-radius: 4px;
+        }}
+        [class*="st-key-botmsg_"],
+        .chat-bubble.assistant {{
+            background-color: {BOT_BUBBLE_BG};
+            color: {BOT_BUBBLE_FG};
+            border: 1px solid {BORDER};
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }}
+
+        [class*="st-key-botmsg_"] {{
+            border-radius: 16px;
+            padding: 13px 18px;
+            margin-top: 8px;
+            font-size: {BUBBLE_SIZE};
+        }}
+        .chat-bubble.user {{ white-space: pre-wrap; }}
+
+        /* Tight, Symmetric Action Bar */
+        [class*="st-key-act_bar_"] [data-testid="stHorizontalBlock"],
+        [class*="st-key-uact_bar_"] [data-testid="stHorizontalBlock"] {{
+            gap: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            width: fit-content !important;
+            margin: 2px 0 10px 0 !important;
+        }}
+        [class*="st-key-uact_bar_"] {{
+            display: flex !important;
+            justify-content: flex-end !important;
+            width: 100% !important;
+        }}
+        [class*="st-key-act_bar_"] [data-testid="stColumn"],
+        [class*="st-key-uact_bar_"] [data-testid="stColumn"] {{
+            width: 32px !important;
+            min-width: 32px !important;
+            max-width: 32px !important;
+            flex: 0 0 32px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+        }}
+        [class*="st-key-act_bar_"] [data-testid="stElementContainer"],
+        [class*="st-key-uact_bar_"] [data-testid="stElementContainer"] {{
+            width: 32px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }}
+        [class*="st-key-act_bar_"] iframe,
+        [class*="st-key-uact_bar_"] iframe {{
+            width: 32px !important;
+            max-width: 32px !important;
+            height: 28px !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+        }}
+        [class*="st-key-act_bar_"] button,
+        [class*="st-key-act_bar_"] [data-testid="stPopover"] > button,
+        [class*="st-key-uact_bar_"] button {{
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            min-height: 28px !important;
+            height: 28px !important;
+            width: 30px !important;
+            min-width: 30px !important;
+            color: {TEXT_MUTED} !important;
+            border-radius: 6px !important;
+            font-size: 16px !important;
+            line-height: 1 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }}
+        [class*="st-key-act_bar_"] button:hover,
+        [class*="st-key-act_bar_"] [data-testid="stPopover"] > button:hover,
+        [class*="st-key-uact_bar_"] button:hover {{
+            background: {HOVER_BG} !important;
+            color: {TEXT_MAIN} !important;
+        }}
+        [class*="st-key-act_bar_"] button[kind="primary"] {{
+            color: {ACCENT} !important;
+            background: transparent !important;
+        }}
+        [class*="st-key-act_bar_"] [data-testid="stPopover"] svg:last-child {{
+            display: none !important;
+        }}
+
+        .askly-thinking {{
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            background: {BG_CARD};
+            border: 1px solid {BORDER};
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            font-size: {BODY_SIZE};
+            color: {TEXT_MAIN};
+            margin: 8px 0;
+        }}
+        .askly-dot {{
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: {ACCENT};
+            animation: asklyPulse 1.1s infinite ease-in-out;
+        }}
+        .askly-shimmer {{
+            background: linear-gradient(90deg, {TEXT_MUTED} 0%, #FDBA74 50%, {TEXT_MUTED} 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: asklyShimmer 1.5s linear infinite;
+            font-weight: 500;
+        }}
+        @keyframes asklyPulse {{
+            0%, 100% {{ transform: scale(0.75); opacity: 0.45; }}
+            50% {{ transform: scale(1.25); opacity: 1; }}
+        }}
+        @keyframes asklyShimmer {{
+            0% {{ background-position: 200% center; }}
+            100% {{ background-position: -200% center; }}
+        }}
+
+        [data-testid="stChatInput"] > div {{
+            border: 1.5px solid {ACCENT} !important;
+            border-radius: 999px !important;
+            background: {INPUT_BG} !important;
+        }}
+        [data-testid="stChatInput"] textarea {{
+            color: {TEXT_MAIN} !important;
+        }}
+
+        @media (min-width: 769px) {{
+            .st-key-mob_bar {{ display: none !important; }}
+        }}
+        @media (max-width: 768px) {{
+            section[data-testid="stSidebar"] {{ display: none !important; }}
+            .st-key-mob_bar {{
+                position: fixed;
+                bottom: 0; left: 0; right: 0;
+                background: {BG_SIDEBAR};
+                border-top: 1px solid {BORDER};
+                padding: 8px 6px;
+                z-index: 9999;
+            }}
+            .block-container {{ padding-bottom: 92px !important; }}
+            .chat-bubble {{ max-width: 90%; }}
+        }}
+    </style>
+    """, unsafe_allow_html=True)

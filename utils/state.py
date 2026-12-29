@@ -76,7 +76,9 @@ def _translate_pack_to_lang(lang: str) -> dict:
         st.session_state["ui_cache"] = cache
         return cache[lang]
     except Exception:
-        return UI_TEXTS["English"]
+        cache[lang] = UI_TEXTS["English"]
+        st.session_state["ui_cache"] = cache
+        return cache[lang]
 
 def tr(key: str) -> str:
     lang = st.session_state.get("app_lang", "English")

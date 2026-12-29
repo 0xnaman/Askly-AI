@@ -5,6 +5,7 @@ from uuid import uuid4
 import streamlit as st
 import streamlit.components.v1 as components
 
+from utils.safe import safe_js
 from utils.state import tr
 from utils.style import logo_path, theme_colors
 
@@ -12,7 +13,7 @@ from utils.style import logo_path, theme_colors
 def copy_button_html(text: str, align: str = "left"):
     colors = theme_colors()
     IS_DARK = colors["IS_DARK"]
-    safe_json = json.dumps(text)
+    safe_json = safe_js(text)
     uid = uuid4().hex[:8]
     icon_color = "#B8ABA0" if IS_DARK else "#5F6368"
     hover_bg = "#2D251F" if IS_DARK else "#F1F3F4"
@@ -60,7 +61,7 @@ def copy_button_html(text: str, align: str = "left"):
 def tts_player_html(text: str):
     colors = theme_colors()
     ACCENT = colors["ACCENT"]
-    safe_json = json.dumps(text)
+    safe_json = safe_js(text)
     html = f"""
     <div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-family:sans-serif;font-size:13px;">
       <button id="play_tts" style="background:{ACCENT};color:#fff;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;">🔊 Play</button>
@@ -126,7 +127,7 @@ def show_logo():
     with open(logo_path(), "rb") as f:
         data = base64.b64encode(f.read()).decode()
     st.markdown(
-        f'<img src="data:image/png;base64,{data}" draggable="false" '
-        'style="width:100%;pointer-events:none;user-select:none;">',
+        f'<img src="data:image/png;base64,{data}" alt="Askly AI" draggable="false" '
+        'style="width:100%;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;">',
         unsafe_allow_html=True,
     )

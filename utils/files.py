@@ -10,6 +10,10 @@ from docx import Document
 from PIL import Image, ImageOps
 from pypdf import PdfReader, PdfWriter
 
+from utils.safe import UserError
+
+Image.MAX_IMAGE_PIXELS = 30_000_000  # very large pictures would crash the server
+
 # --- Convert & Resize Helpers ---
 def _save_pdf_writer(writer) -> bytes:
     out = BytesIO()
@@ -33,6 +37,8 @@ def _convert_office(data: bytes, ext: str) -> bytes:
                  "--convert-to", "pdf", "--outdir", folder, src],
                 check=True, timeout=120,
             )
+        elif os.name != "nt":
+            raise UserError("Word → PDF abhi is website par available nahi hai.")
         else:
             code = "import sys; from docx2pdf import convert; convert(sys.argv[1], sys.argv[2])"
             subprocess.run([sys.executable, "-c", code, src, dst], check=True, timeout=120)

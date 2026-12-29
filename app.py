@@ -1,9 +1,8 @@
 """Askly AI. Run with: streamlit run app.py"""
-import os
-
 import streamlit as st
 from PIL import Image
 
+from utils.config import ICON_PATH
 from utils.state import init_state, tr
 from utils.style import apply_style
 from utils.nav import show_bottom_bar, show_sidebar
@@ -11,7 +10,7 @@ from views import ask_ai, code, convert, home, my_tests, resize, settings
 
 st.set_page_config(
     page_title="Askly AI",
-    page_icon=(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Icon Askly AI.png")) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Icon Askly AI.png")) else "🎓"),
+    page_icon=Image.open(ICON_PATH) if ICON_PATH else "🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )

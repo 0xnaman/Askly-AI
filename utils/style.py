@@ -1,5 +1,4 @@
 """Colours and CSS."""
-import os
 
 import streamlit as st
 
@@ -84,9 +83,6 @@ def theme_colors():
     }
 
 def logo_path():
-    """Light theme uses logo_light.png when it is there."""
-    if st.session_state.get("theme_mode") != "Dark" and os.path.exists("logo_light.png"):
-        return "logo_light.png"
     return LOGO_PATH
 
 def apply_style():
@@ -538,6 +534,7 @@ def apply_style():
             border: 1px solid {USER_BUBBLE_BD};
             border-bottom-right-radius: 4px;
         }}
+        [class*="st-key-botmsg_"],
         .chat-bubble.assistant {{
             background-color: {BOT_BUBBLE_BG};
             color: {BOT_BUBBLE_FG};
@@ -545,6 +542,14 @@ def apply_style():
             border-bottom-left-radius: 4px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         }}
+
+        [class*="st-key-botmsg_"] {{
+            border-radius: 16px;
+            padding: 13px 18px;
+            margin-top: 8px;
+            font-size: {BUBBLE_SIZE};
+        }}
+        .chat-bubble.user {{ white-space: pre-wrap; }}
 
         /* Tight, Symmetric Action Bar */
         [class*="st-key-act_bar_"] [data-testid="stHorizontalBlock"],

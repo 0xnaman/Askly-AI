@@ -1,0 +1,10 @@
+[server]
+maxUploadSize = 20
+enableXsrfProtection = true
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

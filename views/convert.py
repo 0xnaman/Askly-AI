@@ -4,6 +4,7 @@ from pypdf import PdfReader
 
 from utils.config import CONVERT_TOOLS
 from utils.files import _convert_file, _split_pdf_pages
+from utils.safe import UserError, friendly
 from utils.state import tr
 
 def show():
@@ -23,7 +24,7 @@ def show():
                 with st.spinner(tr("thinking")):
                     if tool == "Split PDF":
                         if end < start or start > len(PdfReader(files[0]).pages):
-                            raise ValueError("Invalid page range.")
+                            raise UserError("Page range galat hai.")
                         data, name = _split_pdf_pages(files[0].getvalue(), int(start), int(end)), "pages.pdf"
                     else:
                         data, name = _convert_file(tool, files, quality)
@@ -33,6 +34,7 @@ def show():
                     file_name=name,
                     icon=":material/download:",
                     key="conv_dl",
+                    on_click="ignore",
                 )
             except Exception as error:
-                st.error(f"Error: {error}")
+                st.error(friendly(error))

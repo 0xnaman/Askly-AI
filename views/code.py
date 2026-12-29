@@ -2,6 +2,7 @@
 import streamlit as st
 
 from utils.ai import ask_ai
+from utils.safe import friendly
 from utils.state import effective_answer_lang, tr
 
 def show():
@@ -21,7 +22,7 @@ def show():
                 try:
                     st.session_state["code_out"] = ask_ai(prompt)
                 except Exception as e:
-                    st.error(f"Error: {e}")
+                    st.error(friendly(e))
         else:
             st.warning(tr("code_idea"))
     if st.session_state["code_out"]:

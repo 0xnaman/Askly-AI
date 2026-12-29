@@ -4,6 +4,7 @@ from PIL import Image, ImageOps
 
 from utils.config import RESIZE_PRESETS
 from utils.files import _fit_image_kb
+from utils.safe import friendly
 from utils.state import tr
 
 def show():
@@ -16,7 +17,11 @@ def show():
             key="resize_up",
         )
         if img_file is not None:
-            orig_img = ImageOps.exif_transpose(Image.open(img_file))
+            try:
+                orig_img = ImageOps.exif_transpose(Image.open(img_file))
+            except Exception:
+                st.error("Ye photo khul nahi payi. Doosri photo chunein.")
+                return
             ow, oh = orig_img.size
             orig_kb = max(1, len(img_file.getvalue()) // 1024)
             st.caption(f"Original: **{ow} × {oh} px** • **{orig_kb} KB**")
@@ -75,6 +80,7 @@ def show():
                         mime=f"image/{ext}",
                         icon=":material/download:",
                         key="rs_dl",
+                        on_click="ignore",
                     )
                 except Exception as error:
-                    st.error(f"Error: {error}")
+                    st.error(friendly(error))
