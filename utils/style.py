@@ -721,5 +721,37 @@ def apply_style():
             border: 1.5px solid {ACCENT} !important;
             background: linear-gradient(135deg, {ACCENT}40, {ACCENT}26) !important;
         }}
+
+        /* Glass effect on main action buttons */
+        .stApp [data-testid="stMain"] button[data-testid="stBaseButton-primary"] {{
+            border-radius: 999px !important;
+            border: 1.5px solid {ACCENT} !important;
+            background: linear-gradient(135deg, {ACCENT}59, {ACCENT}26) !important;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 14px {ACCENT}40, inset 0 1px 0 rgba(255,255,255,0.55) !important;
+            color: {TEXT_MAIN} !important;
+        }}
+        .stApp [data-testid="stMain"] button[data-testid="stBaseButton-primary"]:hover {{
+            background: linear-gradient(135deg, {ACCENT}80, {ACCENT}40) !important;
+        }}
+        .stApp [data-testid="stMain"] button[data-testid="stBaseButton-primary"] p {{
+            color: {TEXT_MAIN} !important;
+        }}
+
+        /* Every spinner: pulsing dot and shimmering text */
+        [data-testid="stSpinner"] i, [data-testid="stSpinnerIcon"] {{
+            width: 14px !important; height: 14px !important; min-width: 14px;
+            border: 0 !important; border-radius: 50% !important;
+            background: {ACCENT} !important;
+            animation: asklyPulse 1s ease-in-out infinite !important;
+        }}
+        [data-testid="stSpinner"] p {{
+            background: linear-gradient(90deg, {TEXT_MUTED} 25%, {ACCENT} 50%, {TEXT_MUTED} 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: asklyShimmer 1.5s linear infinite;
+            font-weight: 500;
+        }}
     </style>
     """, unsafe_allow_html=True)
