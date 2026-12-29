@@ -128,7 +128,7 @@ def show_logo():
         data = base64.b64encode(f.read()).decode()
     # Black panel behind the wordmark, so light letters can be seen on the light theme.
     st.markdown(
-        '<div style="background:#000000;border-radius:14px;padding:6px 8px;margin:4px 0 12px 0;box-sizing:border-box;'
+        '<div style="background:#000000;border:1.5px solid #E6AC27;border-radius:14px;box-shadow:0 0 10px rgba(230,172,39,0.35);padding:10px 8px;margin:4px 0 12px 0;box-sizing:border-box;'
         'pointer-events:none;user-select:none;">'
         f'<img src="data:image/png;base64,{data}" alt="Askly AI" draggable="false" '
         'style="display:block;width:100%;pointer-events:none;user-select:none;'
