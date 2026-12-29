@@ -896,5 +896,16 @@ def apply_style():
             .stApp .st-key-home_new_chat,
             .stApp:has([data-testid="stSidebar"]) .st-key-home_new_chat {{ left: calc(50vw - 115px); bottom: 92px; }}
         }}
+
+        /* Stronger glass shine on action buttons */
+        .stApp main button[data-testid="stBaseButton-primary"],
+        .stApp main button[data-testid="stBaseButton-secondary"]:not([aria-label]) {{
+            background-image: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.10) 48%, {ACCENT}40 100%) !important;
+            background-color: {ACCENT}40 !important;
+            box-shadow: 0 8px 20px {ACCENT}59, inset 0 2px 1px rgba(255,255,255,0.85), inset 0 -3px 8px {ACCENT}59 !important;
+        }}
+        .stApp main [class*="st-key-act_bar_"] button, .stApp main [class*="st-key-uact_bar_"] button {{
+            background: transparent !important; box-shadow: none !important;
+        }}
     </style>
     """, unsafe_allow_html=True)
