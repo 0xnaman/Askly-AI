@@ -1,6 +1,7 @@
 """Talking to Gemini and Groq."""
 import json
 import re
+import time
 
 import streamlit as st
 from google import genai
@@ -107,6 +108,55 @@ def _ask_ai(prompt: str, file_bytes: bytes = None, mime_type: str = None) -> str
 
 def ask_ai(prompt: str, file_bytes: bytes = None, mime_type: str = None) -> str:
     return remove_remote_images(_ask_ai(prompt, file_bytes, mime_type))
+
+def _groq_chunks(prompt: str):
+    if not GROQ_API_KEY:
+        raise UserError("API key missing (.env file check karein)")
+    limit_ai_calls()
+    stream = Groq(api_key=GROQ_API_KEY).chat.completions.create(
+        model=GROQ_MODEL,
+        messages=[
+            {"role": "system", "content": _identity_instruction()},
+            {"role": "user", "content": prompt},
+        ],
+        temperature=0.4,
+        stream=True,
+    )
+    for part in stream:
+        if part.choices:
+            yield part.choices[0].delta.content or ""
+
+def _gemini_chunks(prompt: str):
+    if not GOOGLE_API_KEY:
+        raise UserError("API key missing (.env file check karein)")
+    limit_ai_calls()
+    client = genai.Client(api_key=GOOGLE_API_KEY)
+    for part in client.models.generate_content_stream(
+        model=GEMINI_MODEL,
+        contents=[prompt],
+        config={"system_instruction": _identity_instruction()},
+    ):
+        yield part.text or ""
+
+def stream_ai(prompt: str, box) -> str:
+    """Show the answer in `box` while it is being written, then return it."""
+    engine = st.session_state["ai_engine"]
+    makers = {"Fast Mode": [_groq_chunks], "Standard Mode": [_gemini_chunks]}.get(
+        engine, [_groq_chunks, _gemini_chunks])
+    for i, make in enumerate(makers):
+        try:
+            text, shown_at = "", 0.0
+            for piece in make(prompt):
+                text += piece
+                if text and time.time() - shown_at > 0.1:
+                    box.markdown(remove_remote_images(text))
+                    shown_at = time.time()
+            text = remove_remote_images(text)
+            box.markdown(text)
+            return text
+        except Exception:
+            if i == len(makers) - 1:
+                raise
 
 def ask_ai_json(prompt: str) -> dict:
     last_err = None

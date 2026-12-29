@@ -5,6 +5,5 @@ groq
 pillow
 pypdf
 python-docx
-fpdf2
 pdf2docx
-docx2pdf
+docx2pdf; sys_platform == "win32"

@@ -1,10 +1,11 @@
 """The ask_ai screen."""
+from functools import partial
 from html import escape
 from urllib.parse import quote
 
 import streamlit as st
 
-from utils.ai import ask_ai, call_gemini_multi
+from utils.ai import call_gemini_multi, stream_ai
 from utils.chats import branch_chat_at, save_current_chat
 from utils.config import FEEDBACK_URL, LOGO_PATH
 from utils.files import extract_docx, extract_pdf, make_docx_bytes
@@ -49,7 +50,7 @@ def show():
                             f"Reply in {ans_lang}. Style: {st.session_state.reply_style}.\n\n"
                             f"{earlier_chat(history[:idx])}Question: {new_text.strip()}{link_ctx}"
                         )
-                        ans = ask_ai(full_p)
+                        ans = stream_ai(full_p, loader)
                         st.session_state["ask_history"].append({"role": "assistant", "content": ans})
                         save_current_chat()
                     except Exception as e:
@@ -115,7 +116,7 @@ def show():
                                     f"Reply in {ans_lang}. Style: {st.session_state.reply_style}.\n\n"
                                     f"{earlier_chat(history[:max(idx - 1, 0)])}Question: {prev_user}{link_ctx}"
                                 )
-                                new_ans = ask_ai(full_p)
+                                new_ans = stream_ai(full_p, loader)
                                 st.session_state["ask_history"][idx]["content"] = new_ans
                                 save_current_chat()
                             except Exception as e:
@@ -132,11 +133,11 @@ def show():
                         if st.button("Listen", icon=":material/volume_up:", key=f"ls_{idx}", use_container_width=True):
                             st.session_state["listen_idx"] = None if st.session_state["listen_idx"] == idx else idx
                             st.rerun()
-                        docx_bytes = make_docx_bytes(content)
                         st.download_button(
                             "Export to Docs",
                             icon=":material/description:",
-                            data=docx_bytes,
+                            data=partial(make_docx_bytes, content),  # made only on click
+                            on_click="ignore",
                             file_name="askly_response.docx",
                             mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                             key=f"doc_{idx}",
@@ -207,8 +208,7 @@ def show():
             )
 
             ans = (remove_remote_images(call_gemini_multi(full_prompt, images)) if images
-                   else ask_ai(full_prompt))
-            loader.empty()
+                   else stream_ai(full_prompt, loader))
             st.session_state["ask_history"].append({"role": "assistant", "content": ans})
             save_current_chat()
             st.rerun()
