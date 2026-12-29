@@ -7,43 +7,60 @@ from utils.files import extract_docx, extract_pdf
 from utils.mindmap import extract_svg, render_mindmap_svg
 from utils.safe import friendly
 from utils.state import effective_answer_lang, tr
-from utils.style import logo_path, theme_colors
-from utils.widgets import show_logo
+from utils.style import theme_colors
+
+def open_page(page: str):
+    if page == "Ask AI":
+        start_new_chat()
+    else:
+        st.session_state["page"] = page
+
+def toggle_theme():
+    st.session_state["theme_mode"] = "Light" if st.session_state["theme_mode"] == "Dark" else "Dark"
+
+CHIPS = [
+    ("Study & Learn", ":material/menu_book:", "Ask AI"),
+    ("Write Code", ":material/code:", "Code"),
+    ("Take a Test", ":material/description:", "My Tests"),
+    ("Convert Files", ":material/swap_horiz:", "Convert"),
+    ("Resize Image", ":material/crop:", "Resize"),
+]
 
 def show():
     ans_lang = effective_answer_lang()
-    st.button("＋  New Chat", key="home_new_chat", on_click=start_new_chat)
-    colors = theme_colors()
-    TEXT_MUTED = colors["TEXT_MUTED"]
-    if logo_path():
-        with st.container(key="hero_logo_box"):
-            show_logo()
-    else:
+    TEXT_MUTED = theme_colors()["TEXT_MUTED"]
+    dark = st.session_state["theme_mode"] == "Dark"
+    st.button("", icon=":material/dark_mode:" if not dark else ":material/light_mode:",
+              key="theme_toggle", help="Light / Dark", on_click=toggle_theme)
+    st.markdown(
+        '<div class="welcome">Welcome to <span>Askly AI</span></div>'
+        '<div class="welcome-sub">Your smart AI assistant for learning and more...</div>',
+        unsafe_allow_html=True,
+    )
+    with st.container(key="home_chips"):
+        for col, (label, icon, page) in zip(st.columns(len(CHIPS)), CHIPS):
+            col.button(label, icon=icon, key=f"chip_{page}", use_container_width=True,
+                       on_click=open_page, args=(page,))
+    with st.container(key="home_upload"):
         st.markdown(
-            '<div style="font-size:2rem;line-height:1;margin-bottom:4px;">🎓</div>'
-            '<div class="hero-brand"><span class="askly-orange">Askly</span> <span class="askly-dark">AI</span></div>',
+            f'<div class="upload-head"><div class="upload-icon">☁️</div>'
+            f'<b>{tr("upload_title")}</b><br>'
+            f'<span style="color:{TEXT_MUTED};">{tr("upload_sub")}</span></div>',
             unsafe_allow_html=True,
         )
-    st.markdown(f'<div class="hero-sub">{tr("learning_partner")}</div>', unsafe_allow_html=True)
+        uploaded = st.file_uploader(
+            "Chapter upload",
+            type=["pdf", "docx", "png", "jpg", "jpeg", "webp"],
+            label_visibility="collapsed",
+        )
 
-    st.markdown(
-        f'<div class="callout-card">✨ <b>{tr("tagline")}</b><br>'
-        f'<span style="color:{TEXT_MUTED};font-size:0.96rem;">{tr("home_sub")}</span></div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        f'<div class="upload-banner">'
-        f'<div style="font-size:1.8rem;margin-bottom:6px;">☁️</div>'
-        f'<b>{tr("upload_title")}</b><br>'
-        f'<span style="font-size:0.94rem;color:{TEXT_MUTED};">{tr("upload_sub")}</span>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-    uploaded = st.file_uploader(
-        "Chapter upload",
-        type=["pdf", "docx", "png", "jpg", "jpeg", "webp"],
-        label_visibility="collapsed",
-    )
+    with st.container(key="home_ask_box"):
+        asked = st.chat_input(tr("ask_placeholder"), key="home_ask", accept_file="multiple",
+                              file_type=["pdf", "docx", "png", "jpg", "jpeg", "webp", "txt"])
+    if asked and (asked.text.strip() or asked.files):
+        st.session_state["pending_prompt"] = asked  # the Ask AI page answers it
+        start_new_chat()
+        st.rerun()
 
     # Read a file only once; a new chapter clears the old notes and mind map.
     if uploaded is not None and uploaded.file_id != st.session_state.get("chapter_id"):
