@@ -696,5 +696,30 @@ def apply_style():
             .block-container {{ padding-bottom: 92px !important; }}
             .chat-bubble {{ max-width: 90%; }}
         }}
+
+        /* Glass bubbles: tabs and small option rows */
+        .stApp [role="tablist"] {{
+            gap: 10px !important; flex-wrap: wrap; border: 0 !important;
+            box-shadow: none !important; padding: 6px 2px 10px 2px;
+        }}
+        .stApp [data-baseweb="tab-highlight"], .stApp [data-baseweb="tab-border"],
+        .stApp .react-aria-SelectionIndicator {{ display: none !important; }}
+        .stApp [role="tablist"] [role="tab"],
+        .st-key-av_color [role="radiogroup"] label,
+        .st-key-av_face [role="radiogroup"] label,
+        .st-key-av_topper [role="radiogroup"] label {{
+            height: auto !important; margin: 0 !important; padding: 8px 18px !important;
+            border-radius: 999px !important; border: 1px solid {ACCENT}55 !important;
+            background: linear-gradient(135deg, {BG_CARD}E6, {ACCENT}1F) !important;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.35);
+        }}
+        .stApp [role="tablist"] [role="tab"][aria-selected="true"],
+        .st-key-av_color [role="radiogroup"] label:has(input:checked),
+        .st-key-av_face [role="radiogroup"] label:has(input:checked),
+        .st-key-av_topper [role="radiogroup"] label:has(input:checked) {{
+            border: 1.5px solid {ACCENT} !important;
+            background: linear-gradient(135deg, {ACCENT}40, {ACCENT}26) !important;
+        }}
     </style>
     """, unsafe_allow_html=True)
