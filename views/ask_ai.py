@@ -5,7 +5,7 @@ from urllib.parse import quote
 
 import streamlit as st
 
-from utils.ai import call_gemini, call_gemini_multi, stream_ai
+from utils.ai import call_gemini_multi, stream_ai
 from utils.chats import branch_chat_at, save_current_chat
 from utils.config import FEEDBACK_URL, LOGO_PATH
 from utils.files import extract_docx, extract_pdf, make_docx_bytes
@@ -163,28 +163,13 @@ def show():
     prompt_data = st.chat_input(
         tr("ask_placeholder"),
         accept_file="multiple",
-        accept_audio=True,
         file_type=["pdf", "docx", "png", "jpg", "jpeg", "webp", "txt"],
     )
 
-    if prompt_data and (prompt_data.text.strip() or prompt_data.files or prompt_data.audio):
+    prompt_data = prompt_data or st.session_state.pop("pending_prompt", None)  # typed on Home
+    if prompt_data and (prompt_data.text.strip() or prompt_data.files):
         user_q = prompt_data.text.strip()
         attached_files = prompt_data.files or []
-
-        if prompt_data.audio:  # spoken doubt: turn it into text first
-            try:
-                with st.spinner("Aapki awaaz sun rahe hain..."):
-                    spoken = call_gemini(
-                        "Write down exactly what is said in this audio, in the same language. "
-                        "Reply with only those words. If nothing is said, reply with nothing.",
-                        prompt_data.audio.getvalue(), "audio/wav").strip()
-            except Exception as e:
-                st.error(friendly(e))
-                return
-            user_q = f"{user_q} {spoken}".strip()
-            if not user_q and not attached_files:
-                st.warning("Awaaz saaf nahi aayi. Dobara bolein.")
-                return
 
         shown_text = user_q
         if attached_files:
@@ -207,11 +192,7 @@ def show():
             for f in attached_files:
                 lname = f.name.lower()
                 if lname.endswith(".pdf"):
-                    pdf_text = extract_pdf(f)
-                    if len(pdf_text) < 200:  # scanned pages: let the AI see them
-                        images.append(f)
-                    else:
-                        extra_text += f"\n\n[PDF: {f.name}]\n{pdf_text[:15000]}"
+                    extra_text += f"\n\n[PDF: {f.name}]\n{extract_pdf(f)[:15000]}"
                 elif lname.endswith(".docx"):
                     extra_text += f"\n\n[DOCX: {f.name}]\n{extract_docx(f)[:15000]}"
                 elif lname.endswith(".txt"):

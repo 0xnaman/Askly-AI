@@ -16,46 +16,46 @@ def theme_colors():
         TEXT_MAIN = "#F1F3F4"
         TEXT_MUTED = "#B0B5BA"
         HOVER_BG = "#34363A"
-        ACTIVE_BG = "#49301F"
-        ACTIVE_FG = "#FDBA74"
-        USER_BUBBLE_BG = "#49301F"
-        USER_BUBBLE_FG = "#FFEDD5"
-        USER_BUBBLE_BD = "#8A5732"
+        ACTIVE_BG = "#33265E"
+        ACTIVE_FG = "#D6CBFF"
+        USER_BUBBLE_BG = "#33265E"
+        USER_BUBBLE_FG = "#F1EDFF"
+        USER_BUBBLE_BD = "#6B55B8"
         BOT_BUBBLE_BG = "#292A2D"
         BOT_BUBBLE_FG = "#F1F3F4"
         CALLOUT_BG = "#303236"
         CALLOUT_BD = "#4A4D52"
         UPLOAD_BG = "#2D2F33"
-        UPLOAD_BD = "#C66A35"
+        UPLOAD_BD = "#8B6CF0"
         SEC_BTN_BG = "#303236"
         SEC_BTN_FG = "#F1F3F4"
         INPUT_BG = "#34363A"
-        ACCENT = "#F97316"
-        ACCENT_HOVER = "#EA580C"
+        ACCENT = "#6D3BF5"
+        ACCENT_HOVER = "#5B21D6"
     else:
-        BG_APP = "#FFFDF8"
-        BG_SIDEBAR = "#FFF9F0"
+        BG_APP = "#F7F5FF"
+        BG_SIDEBAR = "#FBFAFF"
         BG_CARD = "#FFFFFF"
-        BORDER = "#EFE4D5"
-        TEXT_MAIN = "#1F2937"
-        TEXT_MUTED = "#6B7280"
-        HOVER_BG = "#FFF1E0"
-        ACTIVE_BG = "#FFE3C4"
-        ACTIVE_FG = "#1F2937"
-        USER_BUBBLE_BG = "#FFEDD5"
-        USER_BUBBLE_FG = "#7C2D12"
-        USER_BUBBLE_BD = "#FDBA74"
+        BORDER = "#E4DEFA"
+        TEXT_MAIN = "#17104A"
+        TEXT_MUTED = "#655CA3"
+        HOVER_BG = "#EEE9FF"
+        ACTIVE_BG = "#E3DAFF"
+        ACTIVE_FG = "#17104A"
+        USER_BUBBLE_BG = "#EBE5FF"
+        USER_BUBBLE_FG = "#2E1065"
+        USER_BUBBLE_BD = "#B4A3F8"
         BOT_BUBBLE_BG = "#FFFFFF"
-        BOT_BUBBLE_FG = "#1F2937"
-        CALLOUT_BG = "#FFF3DC"
-        CALLOUT_BD = "#FDE1B8"
-        UPLOAD_BG = "#FFF8EE"
-        UPLOAD_BD = "#FDBA74"
+        BOT_BUBBLE_FG = "#17104A"
+        CALLOUT_BG = "#F0ECFF"
+        CALLOUT_BD = "#D9CFFC"
+        UPLOAD_BG = "#FAF8FF"
+        UPLOAD_BD = "#B4A3F8"
         SEC_BTN_BG = "#FFFFFF"
-        SEC_BTN_FG = "#1F2937"
+        SEC_BTN_FG = "#17104A"
         INPUT_BG = "#FFFFFF"
-        ACCENT = "#F97316"
-        ACCENT_HOVER = "#EA580C"
+        ACCENT = "#6D3BF5"
+        ACCENT_HOVER = "#5B21D6"
     return {
         "BG_APP": BG_APP,
         "BG_SIDEBAR": BG_SIDEBAR,
@@ -410,13 +410,13 @@ def apply_style():
             font-size: {BODY_SIZE};
         }}
         .attention-box {{
-            background: {"#303236" if colors["IS_DARK"] else "#FFFBEB"};
-            border: 1.5px solid #F59E0B;
-            border-left: 5px solid #D97706;
+            background: {"#303236" if colors["IS_DARK"] else "#F3F0FF"};
+            border: 1.5px solid #8B5CF6;
+            border-left: 5px solid #6D28D9;
             border-radius: 12px;
             padding: 14px 18px;
             margin: 8px 0 16px 0;
-            color: {"#F1F3F4" if colors["IS_DARK"] else "#78350F"};
+            color: {"#F1F3F4" if colors["IS_DARK"] else "#2E1065"};
             font-size: 0.96rem;
             line-height: 1.55;
         }}
@@ -659,7 +659,7 @@ def apply_style():
             animation: asklyPulse 1.1s infinite ease-in-out;
         }}
         .askly-shimmer {{
-            background: linear-gradient(90deg, {TEXT_MUTED} 0%, #FDBA74 50%, {TEXT_MUTED} 100%);
+            background: linear-gradient(90deg, {TEXT_MUTED} 0%, #B4A3F8 50%, {TEXT_MUTED} 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -906,6 +906,33 @@ def apply_style():
         }}
         .stApp main [class*="st-key-act_bar_"] button, .stApp main [class*="st-key-uact_bar_"] button {{
             background: transparent !important; box-shadow: none !important;
+        }}
+
+        /* Purple home page */
+        .stApp {{
+            background-image: radial-gradient(circle at 100% 0%, {ACCENT}26, transparent 38%),
+                              radial-gradient(circle at 30% 100%, {ACCENT}17, transparent 35%) !important;
+        }}
+        .welcome {{ margin-top: 34px; text-align: center; font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.2; color: {TEXT_MAIN}; }}
+        .welcome span {{ color: {ACCENT}; }}
+        .welcome-sub {{ text-align: center; font-size: 1.15rem; color: {TEXT_MUTED}; margin: 4px 0 14px 0; }}
+        .stApp .st-key-home_chips button {{ min-height: 52px; font-weight: 600; white-space: nowrap; }}
+        .stApp .st-key-home_chips button p {{ font-size: 0.9rem !important; }}
+        .stApp .st-key-home_chips [data-testid="stIconMaterial"] {{ color: {ACCENT} !important; }}
+        .stApp .st-key-home_upload {{
+            border: 1px solid {ACCENT}30; border-radius: 22px; padding: 16px; margin-top: 10px;
+            background: {BG_CARD}CC; box-shadow: 0 10px 30px {ACCENT}1F;
+        }}
+        .upload-head {{ text-align: center; }}
+        .upload-head b {{ font-size: 1.25rem; }}
+        .upload-icon {{ font-size: 2.2rem; }}
+        .stApp .st-key-home_upload [data-testid="stFileUploaderDropzone"] {{
+            border: 2px dashed {ACCENT}80 !important; justify-content: center; box-shadow: none;
+        }}
+        .stApp .st-key-theme_toggle {{ position: fixed; top: 14px; right: 18px; z-index: 999999; width: auto !important; }}
+        .stApp main .st-key-home_chips button[data-testid="stBaseButton-secondary"] {{
+            background-image: none !important; background-color: {BG_CARD} !important;
+            border: 1px solid {ACCENT}40 !important; box-shadow: 0 6px 16px {ACCENT}26 !important;
         }}
     </style>
     """, unsafe_allow_html=True)

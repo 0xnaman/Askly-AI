@@ -154,9 +154,12 @@ def stream_ai(prompt: str, box) -> str:
             text = remove_remote_images(text)
             box.markdown(text)
             return text
-        except Exception:
+        except Exception as error:
+            print(f"[askly error] stream {type(error).__name__}: {error}", flush=True)
             if i == len(makers) - 1:
-                raise
+                answer = ask_ai(prompt)  # try once more without streaming
+                box.markdown(answer)
+                return answer
 
 def ask_ai_json(prompt: str) -> dict:
     last_err = None
