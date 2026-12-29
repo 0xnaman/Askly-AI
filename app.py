@@ -8,9 +8,20 @@ from utils.style import apply_style
 from utils.nav import show_bottom_bar, show_sidebar
 from views import ask_ai, code, convert, home, my_tests, resize, settings
 
+
+@st.cache_resource
+def small_icon():
+    """Shrink the big icon once, so every page loads faster."""
+    if not ICON_PATH:
+        return "🎓"
+    image = Image.open(ICON_PATH)
+    image.thumbnail((128, 128))
+    return image
+
+
 st.set_page_config(
     page_title="Askly AI",
-    page_icon=Image.open(ICON_PATH) if ICON_PATH else "🎓",
+    page_icon=small_icon(),
     layout="wide",
     initial_sidebar_state="expanded",
 )
