@@ -55,9 +55,9 @@ def show():
         )
 
     with st.container(key="home_ask_box"):
-        asked = st.chat_input(tr("ask_placeholder"), key="home_ask", accept_file="multiple",
+        asked = st.chat_input(tr("ask_placeholder"), key="home_ask", accept_file="multiple", accept_audio=True,
                               file_type=["pdf", "docx", "png", "jpg", "jpeg", "webp", "txt"])
-    if asked and (asked.text.strip() or asked.files):
+    if asked and (asked.text.strip() or asked.files or asked.audio):
         st.session_state["pending_prompt"] = asked  # the Ask AI page answers it
         start_new_chat()
         st.rerun()

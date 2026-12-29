@@ -184,3 +184,10 @@ def parse_json_block(text: str) -> dict:
     snippet = cleaned[start:end + 1]
     snippet = re.sub(r",\s*([}\]])", r"\1", snippet)
     return json.loads(snippet)
+
+def transcribe(audio) -> str:
+    """Turn a voice recording from the mic into text."""
+    return call_gemini(
+        "Write exactly what is said in this recording, in the speaker's own language. Return only those words.",
+        audio.getvalue(), "audio/wav",
+    ).strip()

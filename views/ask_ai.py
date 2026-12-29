@@ -5,7 +5,7 @@ from urllib.parse import quote
 
 import streamlit as st
 
-from utils.ai import call_gemini_multi, stream_ai
+from utils.ai import call_gemini_multi, stream_ai, transcribe
 from utils.chats import branch_chat_at, save_current_chat
 from utils.config import FEEDBACK_URL, LOGO_PATH
 from utils.files import extract_docx, extract_pdf, make_docx_bytes
@@ -163,12 +163,24 @@ def show():
     prompt_data = st.chat_input(
         tr("ask_placeholder"),
         accept_file="multiple",
+        accept_audio=True,
         file_type=["pdf", "docx", "png", "jpg", "jpeg", "webp", "txt"],
     )
 
     prompt_data = prompt_data or st.session_state.pop("pending_prompt", None)  # typed on Home
-    if prompt_data and (prompt_data.text.strip() or prompt_data.files):
+    voice = getattr(prompt_data, "audio", None)
+    if prompt_data and (prompt_data.text.strip() or prompt_data.files or voice):
         user_q = prompt_data.text.strip()
+        if voice:
+            try:
+                with st.spinner(tr("thinking")):
+                    user_q = f"{user_q} {transcribe(voice)}".strip()
+            except Exception as e:
+                st.error(friendly(e))
+                return
+            if not user_q and not prompt_data.files:
+                st.warning("Awaaz sunai nahi di. Dobara bolein.")
+                return
         attached_files = prompt_data.files or []
 
         shown_text = user_q
