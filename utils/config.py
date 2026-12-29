@@ -39,8 +39,27 @@ LEVELS = [f"Class {i}" for i in range(1, 13)] + [
 ]
 
 LANGUAGES = [
-    "English", "Hindi", "Hinglish", "Bengali", "Tamil", "Telugu",
-    "Marathi", "Kannada", "Urdu", "Spanish", "French", "German", "Japanese"
+    "English", "Hindi", "Hinglish", "Afrikaans", "Albanian", "Amharic",
+    "Arabic", "Armenian", "Assamese", "Awadhi", "Azerbaijani", "Basque",
+    "Belarusian", "Bengali", "Bhojpuri", "Bodo", "Bosnian", "Bulgarian",
+    "Burmese", "Catalan", "Cebuano", "Chhattisgarhi", "Chinese (Simplified)", "Chinese (Traditional)",
+    "Croatian", "Czech", "Danish", "Dogri", "Dutch", "Estonian",
+    "Filipino", "Finnish", "French", "Galician", "Garhwali", "Georgian",
+    "German", "Greek", "Gujarati", "Haitian Creole", "Haryanvi", "Hausa",
+    "Hebrew", "Hungarian", "Icelandic", "Igbo", "Indonesian", "Irish",
+    "Italian", "Japanese", "Javanese", "Kannada", "Kashmiri", "Kazakh",
+    "Khmer", "Konkani", "Korean", "Kumaoni", "Kurdish", "Kyrgyz",
+    "Lao", "Latin", "Latvian", "Lithuanian", "Luxembourgish", "Macedonian",
+    "Maithili", "Malagasy", "Malay", "Malayalam", "Maltese", "Manipuri",
+    "Maori", "Marathi", "Marwari", "Mizo", "Mongolian", "Nepali",
+    "Norwegian", "Odia", "Oromo", "Pashto", "Persian", "Polish",
+    "Portuguese", "Punjabi", "Rajasthani", "Romanian", "Russian", "Samoan",
+    "Sanskrit", "Santali", "Serbian", "Shona", "Sindhi", "Sinhala",
+    "Slovak", "Slovenian", "Somali", "Spanish", "Sundanese", "Swahili",
+    "Swedish", "Tajik", "Tamil", "Tatar", "Telugu", "Thai",
+    "Tibetan", "Tigrinya", "Tulu", "Turkish", "Turkmen", "Ukrainian",
+    "Urdu", "Uyghur", "Uzbek", "Vietnamese", "Welsh", "Xhosa",
+    "Yiddish", "Yoruba", "Zulu",
 ]
 
 ANSWER_LANGUAGES = ["Auto"] + LANGUAGES
