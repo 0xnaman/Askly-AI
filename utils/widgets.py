@@ -1,9 +1,13 @@
 """Small reusable pieces of screen."""
+import base64
 import json
+import os
+from io import BytesIO
 from uuid import uuid4
 
 import streamlit as st
 import streamlit.components.v1 as components
+from PIL import Image
 
 from utils.safe import safe_js
 from utils.state import tr
@@ -122,15 +126,23 @@ def loading_html():
 </div>
 """
 
+@st.cache_data(show_spinner=False)
+def _small_logo(path: str, modified: float) -> str:
+    """Shrink the logo once and reuse it, so pages load faster."""
+    image = Image.open(path).convert("RGBA")
+    image.thumbnail((600, 600))
+    out = BytesIO()
+    image.save(out, format="WEBP", quality=85)
+    return base64.b64encode(out.getvalue()).decode()
+
 def show_logo():
-    import base64
-    with open(logo_path(), "rb") as f:
-        data = base64.b64encode(f.read()).decode()
+    path = logo_path()
+    data = _small_logo(path, os.path.getmtime(path))
     # Black panel behind the wordmark, so light letters can be seen on the light theme.
     st.markdown(
         '<div style="background:#000000;border:1.5px solid #E6AC27;border-radius:14px;box-shadow:0 0 10px rgba(230,172,39,0.35);padding:10px 8px;margin:4px 0 12px 0;box-sizing:border-box;'
         'pointer-events:none;user-select:none;">'
-        f'<img src="data:image/png;base64,{data}" alt="Askly AI" draggable="false" '
+        f'<img src="data:image/webp;base64,{data}" alt="Askly AI" draggable="false" '
         'style="display:block;width:100%;pointer-events:none;user-select:none;'
         '-webkit-user-drag:none;-webkit-touch-callout:none;"></div>',
         unsafe_allow_html=True,
