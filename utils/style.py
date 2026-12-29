@@ -853,5 +853,48 @@ def apply_style():
         .set-title {{ font-weight: 700; font-size: 1.05rem; color: {TEXT_MAIN}; }}
         .stApp [class*="st-key-set_card_"] [data-baseweb="select"] > div,
         .stApp [class*="st-key-set_card_"] input {{ border-radius: 12px !important; }}
+
+        /* One glass style for all other buttons */
+        .stApp main [data-testid="stBaseButton-secondary"],
+        .stApp main [data-testid^="stBaseLinkButton"],
+        .stApp main [data-testid="stDownloadButton"] button {{
+            border-radius: 999px !important;
+            border: 1px solid {ACCENT}66 !important;
+            background: linear-gradient(135deg, {BG_CARD}, {ACCENT}21) !important;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px {ACCENT}26, inset 0 1px 0 rgba(255,255,255,0.45) !important;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }}
+        .stApp main [data-testid="stBaseButton-secondary"]:hover,
+        .stApp main [data-testid^="stBaseLinkButton"]:hover,
+        .stApp main [data-testid="stDownloadButton"] button:hover {{
+            transform: translateY(-1px); border-color: {ACCENT} !important;
+        }}
+        /* Small icons under chat messages stay plain */
+        .stApp main [class*="st-key-act_bar_"] button, .stApp main [class*="st-key-uact_bar_"] button {{
+            border: 0 !important; background: transparent !important; box-shadow: none !important;
+        }}
+        /* Cards */
+        .stApp .callout-card, .stApp .upload-banner,
+        .stApp main [data-testid="stFileUploaderDropzone"] {{
+            border-radius: 20px !important;
+            box-shadow: 0 8px 24px {ACCENT}1F, inset 0 1px 0 rgba(255,255,255,0.35);
+        }}
+        /* Floating New Chat button on Home */
+        .stApp .st-key-home_new_chat {{
+            position: fixed; bottom: 36px; left: calc(50vw - 115px);
+            width: 230px !important; z-index: 50;
+        }}
+        .stApp:has([data-testid="stSidebar"]) .st-key-home_new_chat {{ left: calc(50vw + 35px); }}
+        .stApp:has([data-testid="stSidebar"][aria-expanded="false"]) .st-key-home_new_chat {{ left: calc(50vw - 115px); }}
+        .stApp main .st-key-home_new_chat button[data-testid="stBaseButton-secondary"] {{
+            width: 100%; min-height: 50px; font-weight: 700;
+            border: 1.5px solid {ACCENT} !important;
+            box-shadow: 0 10px 28px {ACCENT}59, inset 0 1px 0 rgba(255,255,255,0.55) !important;
+        }}
+        @media (max-width: 768px) {{
+            .stApp .st-key-home_new_chat,
+            .stApp:has([data-testid="stSidebar"]) .st-key-home_new_chat {{ left: calc(50vw - 115px); bottom: 92px; }}
+        }}
     </style>
     """, unsafe_allow_html=True)
