@@ -360,7 +360,10 @@ def apply_style():
             color: {TEXT_MUTED} !important;
         }}
 
-        [data-testid="stSidebarUserContent"] [data-testid="stLayoutWrapper"]:has(> .st-key-sidebar_bottom),
+        [data-testid="stSidebarUserContent"] [data-testid="stLayoutWrapper"]:has(> .st-key-sidebar_bottom) {{
+            margin-top: auto !important;
+            width: 100% !important;
+        }}
         .st-key-sidebar_bottom {{
             margin-top: auto !important;
             width: 100% !important;
@@ -681,20 +684,67 @@ def apply_style():
             color: {TEXT_MAIN} !important;
         }}
 
-        @media (min-width: 769px) {{
-            .st-key-mob_bar {{ display: none !important; }}
+        /* "New chat" stands out at the top of the menu */
+        section[data-testid="stSidebar"] .st-key-new_chat_ask_btn button[data-testid^="stBaseButton-"] {{
+            border: 1px solid {BORDER} !important;
+            background: {BG_CARD} !important;
+            font-weight: 600 !important;
+            margin-bottom: 8px;
         }}
+        /* Recent chats: name and delete button stay on one line */
+        .st-key-history_box [data-testid="stHorizontalBlock"] {{
+            flex-direction: row !important; flex-wrap: nowrap !important;
+        }}
+        .st-key-history_box [data-testid="stColumn"]:first-child {{
+            flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;
+        }}
+        .st-key-history_box [data-testid="stColumn"]:last-child {{
+            flex: 0 0 34px !important; min-width: 34px !important; width: 34px !important;
+        }}
+        .st-key-history_box button p {{
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }}
+
+        /* Phones: top bar with a menu button, and the menu slides in from the side */
         @media (max-width: 768px) {{
-            section[data-testid="stSidebar"] {{ display: none !important; }}
-            .st-key-mob_bar {{
-                position: fixed;
-                bottom: 0; left: 0; right: 0;
-                background: {BG_SIDEBAR};
-                border-top: 1px solid {BORDER};
-                padding: 8px 6px;
-                z-index: 9999;
+            [data-testid="stHeader"] {{
+                height: 56px !important;
+                border-bottom: 1px solid {BORDER};
             }}
-            .block-container {{ padding-bottom: 92px !important; }}
+            [data-testid="stHeader"]::after {{
+                content: "Askly AI";
+                position: absolute; left: 0; right: 0; top: 0;
+                line-height: 56px; text-align: center;
+                font-size: 1.1rem; font-weight: 700; color: {TEXT_MAIN};
+                pointer-events: none;
+            }}
+            [data-testid="stExpandSidebarButton"] {{
+                width: 40px !important; height: 40px !important;
+                display: flex !important; align-items: center; justify-content: center;
+            }}
+            [data-testid="stExpandSidebarButton"] * {{ display: none !important; }}
+            [data-testid="stExpandSidebarButton"]::before {{
+                content: "";
+                width: 20px; height: 2px; border-radius: 2px;
+                background: {TEXT_MAIN};
+                box-shadow: 0 -6px 0 {TEXT_MAIN}, 0 6px 0 {TEXT_MAIN};
+            }}
+            section[data-testid="stSidebar"][data-collapsed="false"] {{
+                width: min(82vw, 310px) !important;
+                min-width: min(82vw, 310px) !important;
+                max-width: min(82vw, 310px) !important;
+                height: 100dvh !important;
+                border-radius: 0 18px 18px 0;
+                box-shadow: 0 0 0 100vmax rgba(0,0,0,0.45) !important;
+                z-index: 999999 !important;
+            }}
+            [data-testid="stSidebarContent"] {{ height: 100dvh !important; }}
+            [data-testid="stSidebarCollapseButton"] {{ visibility: visible !important; }}
+            section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"],
+            section[data-testid="stSidebar"] .stLinkButton > a {{ min-height: 46px !important; }}
+            .st-key-sidebar_bottom {{ padding-bottom: 12px !important; }}
+            .block-container {{ padding: 72px 1rem 1rem 1rem !important; }}
+            .st-key-hero_logo_box {{ max-width: 260px; }}
             .chat-bubble {{ max-width: 90%; }}
         }}
 

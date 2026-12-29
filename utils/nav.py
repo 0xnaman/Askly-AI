@@ -1,11 +1,47 @@
-"""Sidebar and phone bottom bar."""
+"""Sidebar. On phones it opens as a side drawer."""
 import streamlit as st
 
 from utils.chats import delete_chat, load_chat, start_new_chat
-from utils.config import FEEDBACK_URL, GOOGLE_API_KEY, GROQ_API_KEY, NAV_ICONS, NAV_ITEMS
+from utils.config import FEEDBACK_URL, GOOGLE_API_KEY, GROQ_API_KEY, NAV_ITEMS
 from utils.state import tr
 from utils.style import logo_path
 from utils.widgets import show_logo
+
+# Clean line icons for the menu (look the same on every phone).
+MENU_ICONS = {
+    "Code": ":material/code:",
+    "My Tests": ":material/quiz:",
+    "Convert": ":material/sync_alt:",
+    "Resize": ":material/aspect_ratio:",
+}
+
+# On phones: close the drawer after a menu tap, or a tap outside it.
+DRAWER_SCRIPT = """
+<script>
+(() => {
+  if (window.asklyDrawer) return;
+  window.asklyDrawer = true;
+  const close = () => {
+    const drawer = document.querySelector('section[data-testid="stSidebar"]');
+    if (!drawer || drawer.getAttribute("data-collapsed") !== "false") return;
+    const box = document.querySelector('[data-testid="stSidebarCollapseButton"]');
+    if (box) (box.querySelector("button") || box).click();
+  };
+  document.addEventListener("click", (e) => {
+    if (window.innerWidth > 768 || !e.isTrusted) return;
+    const drawer = e.target.closest('section[data-testid="stSidebar"]');
+    if (!drawer) {
+      if (!e.target.closest('[data-testid="stExpandSidebarButton"]')) close();
+      return;
+    }
+    const item = e.target.closest("button, a");
+    if (!item || item.closest('[data-testid="stSidebarCollapseButton"]')) return;
+    if (item.closest('[class*="st-key-del_chat_"]')) return;
+    setTimeout(close, 200);
+  }, true);
+})();
+</script>
+"""
 
 def go(page: str):
     """Runs before the page is drawn, so one click means one run."""
@@ -14,7 +50,8 @@ def go(page: str):
     st.session_state["page"] = page
 
 def show_sidebar():
-    """Left sidebar on computers."""
+    """Left sidebar on computers, side drawer on phones."""
+    st.html(DRAWER_SCRIPT, unsafe_allow_javascript=True)
     with st.sidebar:
         if logo_path():
             with st.container(key="sb_logo_box"):
@@ -25,28 +62,29 @@ def show_sidebar():
         if not (GOOGLE_API_KEY or GROQ_API_KEY):
             st.error("API keys missing (.env check karein)")
 
+        st.button(
+            tr("new_chat_ask"),
+            icon=":material/edit_square:",
+            on_click=start_new_chat,
+            key="new_chat_ask_btn",
+            use_container_width=True,
+        )
+
         is_home = st.session_state["page"] == "Home"
         st.button(
-            f"🏠  {tr('nav_Home')}",
+            tr("nav_Home"),
+            icon=":material/home:",
             on_click=go, args=("Home",),
             key="side_Home",
             use_container_width=True,
             type="primary" if is_home else "secondary",
         )
 
-        is_ask = st.session_state["page"] == "Ask AI"
-        st.button(
-            f"💬  {tr('new_chat_ask')}",
-            on_click=start_new_chat,
-            key="new_chat_ask_btn",
-            use_container_width=True,
-            type="primary" if is_ask else "secondary",
-        )
-
         for item in NAV_ITEMS:
             is_active = st.session_state["page"] == item
             st.button(
-                f"{NAV_ICONS[item]}  {tr('nav_' + item)}",
+                tr("nav_" + item),
+                icon=MENU_ICONS.get(item),
                 on_click=go, args=(item,),
                 key=f"side_{item}",
                 use_container_width=True,
@@ -73,28 +111,11 @@ def show_sidebar():
 
         with st.container(key="sidebar_bottom"):
             st.button(
-                f"⚙️  {tr('nav_Settings')}",
+                tr("nav_Settings"),
+                icon=":material/settings:",
                 on_click=go, args=("Settings",),
                 key="side_Settings",
                 use_container_width=True,
                 type="primary" if st.session_state["page"] == "Settings" else "secondary",
             )
-            st.link_button(f"💬  {tr('feedback')}", FEEDBACK_URL, use_container_width=True)
-
-def show_bottom_bar():
-    """Bottom bar on phones."""
-    with st.container(key="mob_bar"):
-        mob_items = ["Home", "Ask AI"] + NAV_ITEMS + ["Settings"]
-        mob_icons = {**NAV_ICONS, "Settings": "⚙️"}
-        mcols = st.columns(len(mob_items))
-        for i, item in enumerate(mob_items):
-            with mcols[i]:
-                st.button(
-                    mob_icons[item],
-                    on_click=start_new_chat if item == "Ask AI" else go,
-                    args=() if item == "Ask AI" else (item,),
-                    key=f"mob_{item}",
-                    help=tr("nav_" + item),
-                    use_container_width=True,
-                    type="primary" if st.session_state["page"] == item else "secondary",
-                )
+            st.link_button(tr("feedback"), FEEDBACK_URL, icon=":material/chat_bubble:", use_container_width=True)
