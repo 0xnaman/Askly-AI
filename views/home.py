@@ -2,6 +2,7 @@
 import streamlit as st
 
 from utils.ai import ask_ai, call_gemini
+from utils.chats import start_new_chat
 from utils.files import extract_docx, extract_pdf
 from utils.mindmap import extract_svg, render_mindmap_svg
 from utils.safe import friendly
@@ -11,6 +12,7 @@ from utils.widgets import show_logo
 
 def show():
     ans_lang = effective_answer_lang()
+    st.button("＋  New Chat", key="home_new_chat", on_click=start_new_chat)
     colors = theme_colors()
     TEXT_MUTED = colors["TEXT_MUTED"]
     if logo_path():
