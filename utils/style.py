@@ -8,27 +8,28 @@ def theme_colors():
     """Colours for the chosen theme."""
     IS_DARK = st.session_state.get("theme_mode") == "Dark"
     if IS_DARK:
-        BG_APP = "#12100E"
-        BG_SIDEBAR = "#1A1613"
-        BG_CARD = "#221D19"
-        BORDER = "#3A312A"
-        TEXT_MAIN = "#F9F5F0"
-        TEXT_MUTED = "#B8ABA0"
-        HOVER_BG = "#2D251F"
-        ACTIVE_BG = "#4A2910"
+        # Neutral charcoal-grey palette; keep the existing orange accent.
+        BG_APP = "#202124"
+        BG_SIDEBAR = "#252629"
+        BG_CARD = "#292A2D"
+        BORDER = "#3C4043"
+        TEXT_MAIN = "#F1F3F4"
+        TEXT_MUTED = "#B0B5BA"
+        HOVER_BG = "#34363A"
+        ACTIVE_BG = "#49301F"
         ACTIVE_FG = "#FDBA74"
-        USER_BUBBLE_BG = "#4A2910"
+        USER_BUBBLE_BG = "#49301F"
         USER_BUBBLE_FG = "#FFEDD5"
-        USER_BUBBLE_BD = "#9A3412"
-        BOT_BUBBLE_BG = "#221D19"
-        BOT_BUBBLE_FG = "#F9F5F0"
-        CALLOUT_BG = "#2B2118"
-        CALLOUT_BD = "#4D3724"
-        UPLOAD_BG = "#221C16"
-        UPLOAD_BD = "#C2410C"
-        SEC_BTN_BG = "#221D19"
-        SEC_BTN_FG = "#F9F5F0"
-        INPUT_BG = "#221D19"
+        USER_BUBBLE_BD = "#8A5732"
+        BOT_BUBBLE_BG = "#292A2D"
+        BOT_BUBBLE_FG = "#F1F3F4"
+        CALLOUT_BG = "#303236"
+        CALLOUT_BD = "#4A4D52"
+        UPLOAD_BG = "#2D2F33"
+        UPLOAD_BD = "#C66A35"
+        SEC_BTN_BG = "#303236"
+        SEC_BTN_FG = "#F1F3F4"
+        INPUT_BG = "#34363A"
         ACCENT = "#F97316"
         ACCENT_HOVER = "#EA580C"
     else:
@@ -406,13 +407,13 @@ def apply_style():
             font-size: {BODY_SIZE};
         }}
         .attention-box {{
-            background: #FFFBEB;
+            background: {"#303236" if colors["IS_DARK"] else "#FFFBEB"};
             border: 1.5px solid #F59E0B;
             border-left: 5px solid #D97706;
             border-radius: 12px;
             padding: 14px 18px;
             margin: 8px 0 16px 0;
-            color: #78350F;
+            color: {"#F1F3F4" if colors["IS_DARK"] else "#78350F"};
             font-size: 0.96rem;
             line-height: 1.55;
         }}
