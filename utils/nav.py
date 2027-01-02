@@ -1,4 +1,4 @@
-"""Sidebar. On phones it opens as a side drawer."""
+"""Sidebar."""
 import streamlit as st
 
 from utils.chats import delete_chat, load_chat, start_new_chat
@@ -7,41 +7,13 @@ from utils.state import tr
 from utils.style import logo_path
 from utils.widgets import show_logo
 
-# Clean line icons for the menu (look the same on every phone).
+# Clean line icons for the menu (look the same on every device).
 MENU_ICONS = {
     "Code": ":material/code:",
     "My Tests": ":material/quiz:",
     "Convert": ":material/sync_alt:",
     "Resize": ":material/aspect_ratio:",
 }
-
-# On phones: close the drawer after a menu tap, or a tap outside it.
-DRAWER_SCRIPT = """
-<script>
-(() => {
-  if (window.asklyDrawer) return;
-  window.asklyDrawer = true;
-  const close = () => {
-    const drawer = document.querySelector('section[data-testid="stSidebar"]');
-    if (!drawer || drawer.getAttribute("data-collapsed") !== "false") return;
-    const box = document.querySelector('[data-testid="stSidebarCollapseButton"]');
-    if (box) (box.querySelector("button") || box).click();
-  };
-  document.addEventListener("click", (e) => {
-    if (window.innerWidth > 768 || !e.isTrusted) return;
-    const drawer = e.target.closest('section[data-testid="stSidebar"]');
-    if (!drawer) {
-      if (!e.target.closest('[data-testid="stExpandSidebarButton"]')) close();
-      return;
-    }
-    const item = e.target.closest("button, a");
-    if (!item || item.closest('[data-testid="stSidebarCollapseButton"]')) return;
-    if (item.closest('[class*="st-key-del_chat_"]')) return;
-    setTimeout(close, 200);
-  }, true);
-})();
-</script>
-"""
 
 def go(page: str):
     """Runs before the page is drawn, so one click means one run."""
@@ -50,8 +22,7 @@ def go(page: str):
     st.session_state["page"] = page
 
 def show_sidebar():
-    """Left sidebar on computers, side drawer on phones."""
-    st.html(DRAWER_SCRIPT, unsafe_allow_javascript=True)
+    """Left sidebar."""
     with st.sidebar:
         if logo_path():
             with st.container(key="sb_logo_box"):

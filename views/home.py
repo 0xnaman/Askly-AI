@@ -3,6 +3,7 @@ import streamlit as st
 
 from utils.ai import ask_ai, call_gemini
 from utils.chats import start_new_chat
+from utils.config import LEVELS
 from utils.files import extract_docx, extract_pdf
 from utils.mindmap import extract_svg, render_mindmap_svg
 from utils.safe import friendly
@@ -17,6 +18,10 @@ def open_page(page: str):
 
 def toggle_theme():
     st.session_state["theme_mode"] = "Light" if st.session_state["theme_mode"] == "Dark" else "Dark"
+
+def set_level():
+    """The class chosen here is the same one as in Settings and My Tests."""
+    st.session_state["student_level"] = st.session_state["home_level"]
 
 CHIPS = [
     ("Study & Learn", ":material/menu_book:", "Ask AI"),
@@ -36,6 +41,15 @@ def show():
         '<div class="welcome">Welcome to <span>Askly AI</span></div>'
         '<div class="welcome-sub">Your smart AI assistant for learning and more...</div>',
         unsafe_allow_html=True,
+    )
+    saved = st.session_state["student_level"]
+    _, middle, _ = st.columns([1, 1, 1])
+    middle.selectbox(
+        f"🎓 {tr('set_level')}",
+        LEVELS,
+        index=LEVELS.index(saved) if saved in LEVELS else LEVELS.index("Class 10"),
+        key="home_level",
+        on_change=set_level,
     )
     with st.container(key="home_chips"):
         for col, (label, icon, page) in zip(st.columns(len(CHIPS)), CHIPS):

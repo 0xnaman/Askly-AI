@@ -185,6 +185,46 @@ def parse_json_block(text: str) -> dict:
     snippet = re.sub(r",\s*([}\]])", r"\1", snippet)
     return json.loads(snippet)
 
+def search_pattern(exam: str) -> dict:
+    """Look up the latest pattern of an exam with Google Search."""
+    if not GOOGLE_API_KEY:
+        raise UserError("API key missing (.env file check karein)")
+    limit_ai_calls()
+    prompt = (
+        f"Search Google for the latest official exam pattern of this exam: {exam[:80]}. "
+        "Use the first stage (prelims or CBT 1) if it has many stages. Return ONLY JSON, no other text: "
+        '{"name": "exam name", "minutes": 60, "negative_fraction": 0.25, '
+        '"sections": [{"subject": "...", "type": "mcq", "questions": 25, "marks_each": 2}]} '
+        'where type is "mcq", "num", "case" or "written", and negative_fraction is the part of a '
+        "question's marks cut for a wrong answer (0 if none). "
+        'If you cannot find a reliable pattern, return {"sections": []}.'
+    )
+    resp = genai.Client(api_key=GOOGLE_API_KEY).models.generate_content(
+        model=GEMINI_MODEL,
+        contents=[prompt],
+        config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())]),
+    )
+    return parse_json_block(resp.text or "")
+
+def search_current(exam: str, topic: str) -> str:
+    """Recent facts from Google Search, for General Awareness questions."""
+    if not GOOGLE_API_KEY:
+        raise UserError("API key missing (.env file check karein)")
+    limit_ai_calls()
+    today = time.strftime("%d %B %Y", time.gmtime(time.time() + 19800))  # India time
+    about = f" about {topic[:100]}" if topic else ""
+    prompt = (
+        f"Today is {today}. Search Google and list 30 important current affairs facts of the last 12 months{about} "
+        f"that can be asked in the General Awareness section of {exam[:80]}. "
+        "One short line each, with the month and year. Only facts you found in the search results."
+    )
+    resp = genai.Client(api_key=GOOGLE_API_KEY).models.generate_content(
+        model=GEMINI_MODEL,
+        contents=[prompt],
+        config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())]),
+    )
+    return (resp.text or "").strip()
+
 def transcribe(audio) -> str:
     """Turn a voice recording from the mic into text."""
     return call_gemini(

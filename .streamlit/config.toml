@@ -6,5 +6,10 @@ enableXsrfProtection = true
 showErrorDetails = "none"
 toolbarMode = "minimal"
 
+# Purple controls, and the same base look even when the computer is in dark mode
+[theme]
+base = "light"
+primaryColor = "#6D3BF5"
+
 [browser]
 gatherUsageStats = false

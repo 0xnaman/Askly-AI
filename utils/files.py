@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from io import BytesIO
 
 from docx import Document
@@ -66,12 +67,41 @@ def _fit_image_kb(image: Image.Image, fmt: str, max_kb: int) -> bytes:
             return data
     return best
 
+MAX_IMAGE_PAGES = 30  # more pages would use too much memory
+
+
+def _pdf_to_images(data: bytes):
+    """Every page as a JPG. One page gives a picture, many pages give a ZIP."""
+    import pypdfium2 as pdfium
+
+    document = pdfium.PdfDocument(data)
+    try:
+        if len(document) > MAX_IMAGE_PAGES:
+            raise UserError(f"PDF mein {MAX_IMAGE_PAGES} se zyada pages hain. Pehle Split PDF se chhota karein.")
+        pages = []
+        for number in range(len(document)):
+            page = document[number]
+            scale = min(2.0, 3000 / max(page.get_size()))  # about 144 DPI, never huge
+            pages.append(_image_bytes(page.render(scale=scale).to_pil(), "JPEG"))
+    finally:
+        document.close()
+    if len(pages) == 1:
+        return pages[0], "page-1.jpeg"
+    out = BytesIO()
+    with zipfile.ZipFile(out, "w") as archive:
+        for number, image in enumerate(pages, 1):
+            archive.writestr(f"page-{number}.jpeg", image)
+    return out.getvalue(), "pages.zip"
+
+
 def _convert_file(tool: str, files: list, quality: int):
     first = files[0]
     if tool == "PDF → Word":
         return _convert_office(first.getvalue(), "pdf"), "converted.docx"
     if tool == "Word → PDF":
         return _convert_office(first.getvalue(), "docx"), "converted.pdf"
+    if tool == "PDF → Images":
+        return _pdf_to_images(first.getvalue())
     if tool == "Images → PDF":
         pages = [ImageOps.exif_transpose(Image.open(f)).convert("RGB") for f in files]
         out = BytesIO()

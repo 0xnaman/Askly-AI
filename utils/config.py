@@ -35,7 +35,7 @@ LOGO_PATH = find_image("Wordmark Askly AI", "logo")
 ICON_PATH = find_image("Icon Askly AI")
 
 LEVELS = [f"Class {i}" for i in range(1, 13)] + [
-    "B.Tech", "NEET", "JEE", "Job Preparation", "Degree", "Other"
+    "B.Tech", "BCA", "NEET", "JEE", "Job Preparation", "Degree", "Other"
 ]
 
 LANGUAGES = [
@@ -82,6 +82,8 @@ EXAM_MARKING_DB = {
     3: {"label": "3 Marks Question", "words": "50–80 words"},
     4: {"label": "4 Marks Question", "words": "80–120 words"},
     5: {"label": "5 Marks Question", "words": "120–180 words (about half to one page)"},
+    7: {"label": "7 Marks Question", "words": "200–300 words"},
+    10: {"label": "10 Marks Question", "words": "300–450 words"},
 }
 
 BOT_COLORS = {
@@ -103,6 +105,7 @@ CONVERT_TOOLS = {
     "PDF → Word": ["pdf"],
     "Word → PDF": ["docx"],
     "Images → PDF": ["png", "jpg", "jpeg"],
+    "PDF → Images": ["pdf"],
     "Merge PDF": ["pdf"],
     "Split PDF": ["pdf"],
     "Compress PDF": ["pdf"],

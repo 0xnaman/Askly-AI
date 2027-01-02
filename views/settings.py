@@ -65,7 +65,7 @@ def show():
 
             if st.button(tr("bot_save"), type="primary", use_container_width=True, key="av_save"):
                 st.session_state["editing_avatar"] = False
-                st.success(tr("bot_saved"))
+                st.toast(tr("bot_saved"), icon="✅")  # stays visible after the reload
                 st.rerun()
     else:
         st.markdown(f'<div class="brand-title">⚙️ {tr("set_head")}</div>', unsafe_allow_html=True)
@@ -92,7 +92,7 @@ def show():
             st.session_state["student_level"] = st.selectbox(
                 tr("set_level"),
                 LEVELS,
-                index=LEVELS.index(st.session_state["student_level"]) if st.session_state["student_level"] in LEVELS else 9,
+                index=LEVELS.index(st.session_state["student_level"]) if st.session_state["student_level"] in LEVELS else LEVELS.index("Class 10"),
                 key="set_lvl_sel",
             )
             st.session_state["general_q"] = st.toggle(

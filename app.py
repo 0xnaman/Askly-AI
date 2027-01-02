@@ -5,7 +5,6 @@ from PIL import Image
 from utils.config import ICON_PATH
 from utils.state import init_state, tr
 from utils.style import apply_style
-from utils.bottom_nav import show_bottom_nav
 from utils.nav import show_sidebar
 from views import ask_ai, code, convert, home, my_tests, resize, settings
 
@@ -24,13 +23,12 @@ st.set_page_config(
     page_title="Askly AI",
     page_icon=small_icon(),
     layout="wide",
-    initial_sidebar_state="auto",  # closed drawer on phones, open on computers
+    initial_sidebar_state="auto",
 )
 
 init_state()
 apply_style()
 show_sidebar()
-show_bottom_nav()
 
 PAGES = {
     "Home": home,

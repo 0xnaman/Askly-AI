@@ -120,7 +120,7 @@ def show():
                                 st.session_state["ask_history"][idx]["content"] = new_ans
                                 save_current_chat()
                             except Exception as e:
-                                st.error(friendly(e))
+                                st.toast(friendly(e), icon="⚠️")  # stays visible after the reload
                             loader.empty()
                             st.rerun()
                 with a_copy:

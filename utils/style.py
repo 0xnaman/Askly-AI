@@ -8,7 +8,7 @@ def theme_colors():
     """Colours for the chosen theme."""
     IS_DARK = st.session_state.get("theme_mode") == "Dark"
     if IS_DARK:
-        # Neutral charcoal-grey palette; keep the existing orange accent.
+        # Neutral charcoal-grey palette; purple accent.
         BG_APP = "#202124"
         BG_SIDEBAR = "#252629"
         BG_CARD = "#292A2D"
@@ -81,6 +81,10 @@ def theme_colors():
         "ACCENT": ACCENT,
         "ACCENT_HOVER": ACCENT_HOVER,
         "IS_DARK": IS_DARK,
+        "ERR_BG": "#4A2327" if IS_DARK else "#FFE9EB",
+        "WARN_BG": "#453A1C" if IS_DARK else "#FFF6DB",
+        "OK_BG": "#1E3D2B" if IS_DARK else "#E6F7EC",
+        "INFO_BG": "#1F3350" if IS_DARK else "#E8F1FF",
     }
 
 def logo_path():
@@ -113,6 +117,8 @@ def apply_style():
     INPUT_BG = colors["INPUT_BG"]
     ACCENT = colors["ACCENT"]
     ACCENT_HOVER = colors["ACCENT_HOVER"]
+    ERR_BG, WARN_BG = colors["ERR_BG"], colors["WARN_BG"]
+    OK_BG, INFO_BG = colors["OK_BG"], colors["INFO_BG"]
     st.markdown(f"""
     <style>
         [data-testid="stToolbarActions"], [data-testid="stMainMenu"],
@@ -141,12 +147,83 @@ def apply_style():
             border-radius: 16px !important;
         }}
 
-        [data-baseweb="input"] input,
-        [data-baseweb="textarea"] textarea,
-        [data-baseweb="select"] > div {{
+        /* Text boxes, dropdowns and number boxes follow the theme */
+        [data-testid="stTextInputRootElement"],
+        [data-testid="stTextAreaRootElement"],
+        [data-testid="stNumberInputContainer"],
+        [data-testid="stSelectbox"] .react-aria-ComboBox > div {{
             background-color: {INPUT_BG} !important;
+            border: 1px solid {BORDER} !important;
+        }}
+        [data-testid="stTextInputRootElement"]:focus-within,
+        [data-testid="stTextAreaRootElement"]:focus-within,
+        [data-testid="stNumberInputContainer"]:focus-within,
+        [data-testid="stSelectbox"] .react-aria-ComboBox > div:focus-within {{
+            border-color: {ACCENT} !important;
+        }}
+        .stApp input, .stApp textarea {{
+            background-color: transparent !important;
+            color: {TEXT_MAIN} !important;
+            -webkit-text-fill-color: {TEXT_MAIN};
+            caret-color: {TEXT_MAIN};
+        }}
+        .stApp input::placeholder, .stApp textarea::placeholder {{
+            color: {TEXT_MUTED} !important;
+            -webkit-text-fill-color: {TEXT_MUTED};
+        }}
+        [data-testid="stSelectbox"] button svg,
+        [data-testid="stNumberInputContainer"] button {{ color: {TEXT_MAIN} !important; }}
+
+        /* Drop-down lists, pop-up boxes and help tips */
+        [data-testid="stSelectboxVirtualDropdown"],
+        [data-testid="stPopoverBody"],
+        div:has(> [role="listbox"]),
+        [role="listbox"] {{
+            background-color: {BG_CARD} !important;
+            color: {TEXT_MAIN} !important;
+        }}
+        [role="option"], [role="option"] * {{ color: {TEXT_MAIN} !important; }}
+        [role="option"][data-focused], [role="option"][aria-selected="true"],
+        [role="option"]:hover {{ background-color: {HOVER_BG} !important; }}
+        [data-testid="stTooltipContent"] {{ background-color: {BG_CARD} !important; color: {TEXT_MAIN} !important; }}
+
+        /* Small grey text, expanders and uploaded file names */
+        [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: {TEXT_MUTED} !important; }}
+        [data-testid="stFileUploaderDropzoneInstructions"],
+        [data-testid="stFileUploaderDropzoneInstructions"] * {{ color: {TEXT_MUTED} !important; }}
+        [data-testid="stFileUploaderFile"] *, [data-testid="stFileChip"] * {{ color: {TEXT_MAIN} !important; }}
+        [data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{
+            color: {TEXT_MAIN} !important; background-color: transparent !important;
+        }}
+
+        /* Error / warning / success boxes stay readable on both themes */
+        [data-testid="stAlertContainer"] {{ border: 1px solid {BORDER}; }}
+        [data-testid="stAlertContainer"] * {{ color: {TEXT_MAIN} !important; }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {{ background-color: {ERR_BG} !important; }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {{ background-color: {WARN_BG} !important; }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {{ background-color: {OK_BG} !important; }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {{ background-color: {INFO_BG} !important; }}
+
+        /* The bar behind the chat box must match the page */
+        [data-testid="stBottom"] > div {{ background-color: {BG_APP} !important; }}
+        [data-testid="stChatInput"] button:not([data-testid="stChatInputSubmitButton"]),
+        [data-testid="stChatInput"] button:not([data-testid="stChatInputSubmitButton"]) * {{
+            color: {TEXT_MUTED} !important;
+        }}
+
+        /* "+" and "..." pop-up buttons */
+        .stApp button[data-testid="stPopoverButton"] {{
+            background-color: {SEC_BTN_BG} !important;
             color: {TEXT_MAIN} !important;
             border-color: {BORDER} !important;
+        }}
+
+        /* Code blocks in replies */
+        [data-testid="stCode"] pre, [data-testid="stMarkdownContainer"] pre {{
+            background-color: {CALLOUT_BG} !important;
+        }}
+        [data-testid="stMarkdownContainer"] :not(pre) > code {{
+            background-color: {CALLOUT_BG} !important; color: {TEXT_MAIN} !important;
         }}
 
         section[data-testid="stSidebar"] {{
@@ -496,13 +573,13 @@ def apply_style():
             gap: 0 !important;
             align-items: center !important;
         }}
-        .st-key-unified_topic_box [data-baseweb="input"],
-        .st-key-unified_topic_box input {{
+        .stApp .st-key-unified_topic_box [data-testid="stTextInputRootElement"],
+        .stApp .st-key-unified_topic_box input {{
             border: none !important;
             background: transparent !important;
             box-shadow: none !important;
         }}
-        .st-key-unified_topic_box [data-testid="stPopover"] > button {{
+        .stApp .st-key-unified_topic_box button[data-testid="stPopoverButton"] {{
             border: none !important;
             background: transparent !important;
             border-radius: 8px !important;
@@ -513,7 +590,7 @@ def apply_style():
             color: {ACCENT} !important;
             box-shadow: none !important;
         }}
-        .st-key-unified_topic_box [data-testid="stPopover"] > button:hover {{
+        .stApp .st-key-unified_topic_box button[data-testid="stPopoverButton"]:hover {{
             background: {HOVER_BG} !important;
         }}
 
@@ -705,49 +782,6 @@ def apply_style():
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }}
 
-        /* Phones: top bar with a menu button, and the menu slides in from the side */
-        @media (max-width: 768px) {{
-            [data-testid="stHeader"] {{
-                height: 56px !important;
-                border-bottom: 1px solid {BORDER};
-            }}
-            [data-testid="stHeader"]::after {{
-                content: "Askly AI";
-                position: absolute; left: 0; right: 0; top: 0;
-                line-height: 56px; text-align: center;
-                font-size: 1.1rem; font-weight: 700; color: {TEXT_MAIN};
-                pointer-events: none;
-            }}
-            [data-testid="stExpandSidebarButton"] {{
-                width: 40px !important; height: 40px !important;
-                display: flex !important; align-items: center; justify-content: center;
-            }}
-            [data-testid="stExpandSidebarButton"] * {{ display: none !important; }}
-            [data-testid="stExpandSidebarButton"]::before {{
-                content: "";
-                width: 20px; height: 2px; border-radius: 2px;
-                background: {TEXT_MAIN};
-                box-shadow: 0 -6px 0 {TEXT_MAIN}, 0 6px 0 {TEXT_MAIN};
-            }}
-            section[data-testid="stSidebar"][data-collapsed="false"] {{
-                width: min(82vw, 310px) !important;
-                min-width: min(82vw, 310px) !important;
-                max-width: min(82vw, 310px) !important;
-                height: 100dvh !important;
-                border-radius: 0 18px 18px 0;
-                box-shadow: 0 0 0 100vmax rgba(0,0,0,0.45) !important;
-                z-index: 999999 !important;
-            }}
-            [data-testid="stSidebarContent"] {{ height: 100dvh !important; }}
-            [data-testid="stSidebarCollapseButton"] {{ visibility: visible !important; }}
-            section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"],
-            section[data-testid="stSidebar"] .stLinkButton > a {{ min-height: 46px !important; }}
-            .st-key-sidebar_bottom {{ padding-bottom: 12px !important; }}
-            .block-container {{ padding: 72px 1rem 1rem 1rem !important; }}
-            .st-key-hero_logo_box {{ max-width: 260px; }}
-            .chat-bubble {{ max-width: 90%; }}
-        }}
-
         /* Glass bubbles: tabs and small option rows */
         .stApp [role="tablist"] {{
             gap: 10px !important; flex-wrap: wrap; border: 0 !important;
@@ -851,8 +885,8 @@ def apply_style():
             padding: 16px 18px !important; margin-bottom: 6px;
         }}
         .set-title {{ font-weight: 700; font-size: 1.05rem; color: {TEXT_MAIN}; }}
-        .stApp [class*="st-key-set_card_"] [data-baseweb="select"] > div,
-        .stApp [class*="st-key-set_card_"] input {{ border-radius: 12px !important; }}
+        .stApp [class*="st-key-set_card_"] .react-aria-ComboBox > div,
+        .stApp [class*="st-key-set_card_"] [data-testid="stTextInputRootElement"] {{ border-radius: 12px !important; }}
 
         /* One glass style for all other buttons */
         .stApp main [data-testid="stBaseButton-secondary"],
@@ -892,11 +926,6 @@ def apply_style():
             border: 1.5px solid {ACCENT} !important;
             box-shadow: 0 10px 28px {ACCENT}59, inset 0 1px 0 rgba(255,255,255,0.55) !important;
         }}
-        @media (max-width: 768px) {{
-            .stApp .st-key-home_new_chat,
-            .stApp:has([data-testid="stSidebar"]) .st-key-home_new_chat {{ left: calc(50vw - 115px); bottom: 92px; }}
-        }}
-
         /* Stronger glass shine on action buttons */
         .stApp main button[data-testid="stBaseButton-primary"],
         .stApp main button[data-testid="stBaseButton-secondary"]:not([aria-label]) {{
